@@ -1,4 +1,4 @@
-// ---------- Bar pengumuman ----------
+// ---------- Bar pengumuman (slider) ----------
 const messages = [
   'Terbuka untuk peluang kerja di bidang administrasi dan pengelolaan data.',
   'Saat ini bekerja sebagai staf layanan dan operasional di OMI Market.'
@@ -21,14 +21,17 @@ document.getElementById('annNext').addEventListener('click', function () {
 
 // ---------- Menu mobile ----------
 const mobileMenu = document.getElementById('mobileMenu');
+const menuBtn = document.getElementById('menuBtn');
 
-document.getElementById('menuBtn').addEventListener('click', function () {
-  mobileMenu.classList.toggle('hidden');
+menuBtn.addEventListener('click', function () {
+  const isHidden = mobileMenu.classList.toggle('hidden');
+  menuBtn.setAttribute('aria-expanded', String(!isHidden));
 });
 
 mobileMenu.querySelectorAll('a').forEach(function (link) {
   link.addEventListener('click', function () {
     mobileMenu.classList.add('hidden');
+    menuBtn.setAttribute('aria-expanded', 'false');
   });
 });
 
@@ -38,11 +41,13 @@ const contactMenu = document.getElementById('contactMenu');
 
 contactBtn.addEventListener('click', function (event) {
   event.stopPropagation();
-  contactMenu.classList.toggle('hidden');
+  const isHidden = contactMenu.classList.toggle('hidden');
+  contactBtn.setAttribute('aria-expanded', String(!isHidden));
 });
 
 document.addEventListener('click', function () {
   contactMenu.classList.add('hidden');
+  contactBtn.setAttribute('aria-expanded', 'false');
 });
 
 // ---------- Pencarian ----------
@@ -69,7 +74,7 @@ searchInput.addEventListener('keydown', function (event) {
   }
 
   const keyword = searchInput.value.trim().toLowerCase();
-  const sections = document.querySelectorAll('section');
+  const sections = document.querySelectorAll('main section');
 
   for (let i = 0; i < sections.length; i++) {
     if (keyword !== '' && sections[i].textContent.toLowerCase().includes(keyword)) {
@@ -80,19 +85,19 @@ searchInput.addEventListener('keydown', function (event) {
   }
 });
 
-// ---------- Tab ----------
-document.querySelectorAll('.tab-list').forEach(function (list) {
+// ---------- Tab (gaya aktif dari variant aria-selected di Tailwind) ----------
+document.querySelectorAll('[role="tablist"]').forEach(function (list) {
   const group = list.dataset.group;
-  const buttons = list.querySelectorAll('button');
+  const buttons = list.querySelectorAll('[role="tab"]');
 
   buttons.forEach(function (button) {
     button.addEventListener('click', function () {
       buttons.forEach(function (b) {
-        b.classList.remove('active');
+        b.setAttribute('aria-selected', 'false');
       });
-      button.classList.add('active');
+      button.setAttribute('aria-selected', 'true');
 
-      document.querySelectorAll('.tab-panel[data-group="' + group + '"]').forEach(function (panel) {
+      document.querySelectorAll('[role="tabpanel"][data-group="' + group + '"]').forEach(function (panel) {
         panel.classList.add('hidden');
       });
       document.getElementById(button.dataset.tab).classList.remove('hidden');
@@ -143,8 +148,8 @@ document.querySelectorAll('.counter').forEach(function (counter) {
   counterObserver.observe(counter);
 });
 
-// ---------- Sub nav aktif ----------
-const subLinks = document.querySelectorAll('.sub-link');
+// ---------- Sub nav aktif + tombol kembali ke atas ----------
+const subLinks = document.querySelectorAll('nav[aria-label="Navigasi bagian"] a[href^="#"]');
 const watched = document.querySelectorAll('#ringkasan, #pengalaman, #pendidikan, #keterampilan, #kontak');
 const toTop = document.getElementById('toTop');
 
@@ -158,7 +163,7 @@ window.addEventListener('scroll', function () {
   });
 
   subLinks.forEach(function (link) {
-    link.classList.toggle('active', link.getAttribute('href') === '#' + currentId);
+    link.setAttribute('aria-current', String(link.getAttribute('href') === '#' + currentId));
   });
 
   toTop.classList.toggle('hidden', window.scrollY < 700);
@@ -181,7 +186,7 @@ contactForm.addEventListener('submit', function (event) {
 
   if (!pattern.test(sender)) {
     formMsg.textContent = 'Masukkan alamat email yang valid.';
-    formMsg.className = 'text-sm mt-3 text-red-400';
+    formMsg.className = 'mt-3 min-h-5 text-sm text-red-400';
     return;
   }
 
@@ -189,6 +194,6 @@ contactForm.addEventListener('submit', function (event) {
   const body = encodeURIComponent('Halo Yakobus, saya menghubungi Anda dari ' + sender + '.');
 
   formMsg.textContent = 'Membuka aplikasi email Anda...';
-  formMsg.className = 'text-sm mt-3 text-green-400';
+  formMsg.className = 'mt-3 min-h-5 text-sm text-green-400';
   window.location.href = 'mailto:yakobustoda04@gmail.com?subject=' + subject + '&body=' + body;
 });

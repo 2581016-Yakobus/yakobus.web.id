@@ -1,424 +1,404 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="scroll-smooth scroll-pt-[150px]">
 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Yakobus Toda - Administrasi dan Pengelolaan Data</title>
-  <link rel="icon" type="image/png" href="ICON/favicon.png">
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: { orange: '#fa582d', night: '#141414', maroon: '#1c0606', mist: '#f4f4f4' },
-          fontFamily: { sans: ['Figtree', 'Helvetica Neue', 'Arial', 'sans-serif'] }
-        }
-      }
-    }
-  </script>
+   <link rel="icon" type="image/png" href="ICON/favicon.png">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
 </head>
 
-<body class="font-sans bg-black text-white">
+<body class="bg-black font-[Figtree,'Helvetica_Neue',Arial,sans-serif] text-white antialiased">
+
+  <a href="#konten" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:rounded focus:bg-white focus:px-4 focus:py-2 focus:text-black">Lewati ke konten utama</a>
 
   <!-- BAR PENGUMUMAN -->
-  <div class="announce">
-    <button class="announce-arrow" id="annPrev" aria-label="Sebelumnya">&lsaquo;</button>
-    <p id="annText">Terbuka untuk peluang kerja di bidang administrasi dan pengelolaan data.</p>
-    <button class="announce-arrow" id="annNext" aria-label="Berikutnya">&rsaquo;</button>
+  <div class="flex h-[60px] items-center justify-between bg-[#1b1b1b] px-4 text-center text-[15px] font-semibold md:px-14">
+    <button type="button" id="annPrev" aria-label="Pengumuman sebelumnya" class="px-2 text-4xl leading-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]">&lsaquo;</button>
+    <p id="annText" aria-live="polite">Terbuka untuk peluang kerja di bidang administrasi dan pengelolaan data.</p>
+    <button type="button" id="annNext" aria-label="Pengumuman berikutnya" class="px-2 text-4xl leading-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]">&rsaquo;</button>
   </div>
 
   <!-- HEADER -->
-  <header class="site-header">
-    <div class="header-inner">
-      <a href="#profil" class="brand"><span class="brand-mark">YT</span>yakobus toda</a>
-      <nav class="hidden lg:flex items-center gap-7 h-full">
-<div class="has-mega"><a href="#profil" class="nav-link">Profil</a><div class="mega"><div class="mega-inner">
-<div><h4>Ringkasan</h4><ul><li><a href="#profil">Profil singkat</a></li><li><a href="#profil">Angka penting</a></li></ul></div>
-<div><h4>Kontak</h4><ul><li><a href="#profil">Email</a></li><li><a href="#profil">Telepon</a></li><li><a href="#profil">Alamat</a></li></ul></div>
-<div class="mega-promo"><p>Lihat bagian profil</p><a href="#profil" class="pill-orange">Buka</a></div></div></div></div>
-<div class="has-mega"><a href="#pendidikan" class="nav-link">Pendidikan</a><div class="mega"><div class="mega-inner">
-<div><h4>Sekolah</h4><ul><li><a href="#pendidikan">SMAS Advent Nusra</a></li></ul></div>
-<div><h4>Jurusan</h4><ul><li><a href="#pendidikan">Ilmu Pengetahuan Sosial (IPS)</a></li></ul></div>
-<div><h4>Mata pelajaran</h4><ul><li><a href="#pendidikan">Akuntansi</a></li><li><a href="#pendidikan">Ekonomi</a></li><li><a href="#pendidikan">Kewirausahaan</a></li></ul></div>
-<div class="mega-promo"><p>Lihat bagian pendidikan</p><a href="#pendidikan" class="pill-orange">Buka</a></div></div></div></div>
-<div class="has-mega"><a href="#pengalaman" class="nav-link">Pengalaman</a><div class="mega"><div class="mega-inner">
-<div><h4>Terbaru</h4><ul><li><a href="#pengalaman">OMI Market</a></li><li><a href="#pengalaman">Dept. Industrial</a></li></ul></div>
-<div><h4>Sebelumnya</h4><ul><li><a href="#pengalaman">Staf Fotokopi</a></li><li><a href="#pengalaman">Perawat Lansia</a></li></ul></div>
-<div class="mega-promo"><p>Lihat bagian pengalaman</p><a href="#pengalaman" class="pill-orange">Buka</a></div></div></div></div>
-<div class="has-mega"><a href="#keterampilan" class="nav-link">Keterampilan</a><div class="mega"><div class="mega-inner">
-<div><h4>Aplikasi Kantor</h4><ul><li><a href="#keterampilan">Microsoft Office</a></li><li><a href="#keterampilan">Google Docs</a></li></ul></div>
-<div><h4>Keuangan</h4><ul><li><a href="#keterampilan">Analisis laporan keuangan</a></li><li><a href="#keterampilan">Mata pelajaran Akuntansi dan Ekonomi</a></li></ul></div>
-<div><h4>Dokumen</h4><ul><li><a href="#keterampilan">Manajemen dokumen</a></li><li><a href="#keterampilan">Sistem pengarsipan departemen</a></li></ul></div>
-<div class="mega-promo"><p>Lihat bagian keterampilan</p><a href="#keterampilan" class="pill-orange">Buka</a></div></div></div></div>
-<div class="has-mega"><a href="#nilai" class="nav-link">Nilai</a><div class="mega"><div class="mega-inner">
-<div><h4>Sikap</h4><ul><li><a href="#nilai">Disiplin</a></li><li><a href="#nilai">Kerja tim</a></li></ul></div>
-<div><h4>Aktivitas</h4><ul><li><a href="#nilai">Sekretaris kelas</a></li><li><a href="#nilai">Ekstrakurikuler</a></li></ul></div>
-<div class="mega-promo"><p>Lihat bagian nilai</p><a href="#nilai" class="pill-orange">Buka</a></div></div></div></div>
+  <header class="sticky top-0 z-50 bg-black">
+    <div class="flex h-20 items-center gap-10 px-4 md:px-8">
+      <a href="#profil" class="flex items-center gap-2.5 whitespace-nowrap text-[26px] font-bold tracking-tight focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]"><span class="grid h-[34px] w-[34px] place-items-center rounded-md bg-[#fa582d] text-sm font-extrabold text-white">YT</span>yakobus toda</a>
+
+      <nav aria-label="Navigasi utama" class="hidden h-full items-center gap-7 lg:flex">
+<div class="group flex h-full items-center"><a href="#profil" class="py-2 text-[15px] font-medium hover:text-[#fa582d] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]">Profil</a>
+<div class="absolute inset-x-0 top-20 hidden border-t border-white/10 bg-[#141414] shadow-2xl group-hover:block group-focus-within:block"><div class="mx-auto grid max-w-[1400px] grid-cols-4 gap-10 px-12 py-10">
+<div><p class="mb-3.5 font-bold text-[#fa582d]">Ringkasan</p><ul><li class="mb-2.5"><a href="#profil" class="text-gray-300 hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]">Profil singkat</a></li><li class="mb-2.5"><a href="#profil" class="text-gray-300 hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]">Angka penting</a></li></ul></div>
+<div><p class="mb-3.5 font-bold text-[#fa582d]">Kontak</p><ul><li class="mb-2.5"><a href="#profil" class="text-gray-300 hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]">Email</a></li><li class="mb-2.5"><a href="#profil" class="text-gray-300 hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]">Telepon</a></li><li class="mb-2.5"><a href="#profil" class="text-gray-300 hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]">Alamat</a></li></ul></div>
+<div class="rounded-lg bg-[#262626] p-6"><p class="mb-3.5 font-bold">Lihat bagian profil</p><a href="#profil" class="inline-flex items-center gap-2.5 rounded-full bg-[#fa582d] px-6 py-3 font-semibold text-white transition-colors hover:bg-[#d94a22] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]">Buka</a></div></div></div></div>
+<div class="group flex h-full items-center"><a href="#pendidikan" class="py-2 text-[15px] font-medium hover:text-[#fa582d] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]">Pendidikan</a>
+<div class="absolute inset-x-0 top-20 hidden border-t border-white/10 bg-[#141414] shadow-2xl group-hover:block group-focus-within:block"><div class="mx-auto grid max-w-[1400px] grid-cols-4 gap-10 px-12 py-10">
+<div><p class="mb-3.5 font-bold text-[#fa582d]">Sekolah</p><ul><li class="mb-2.5"><a href="#pendidikan" class="text-gray-300 hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]">SMAS Advent Nusra</a></li></ul></div>
+<div><p class="mb-3.5 font-bold text-[#fa582d]">Jurusan</p><ul><li class="mb-2.5"><a href="#pendidikan" class="text-gray-300 hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]">Ilmu Pengetahuan Sosial (IPS)</a></li></ul></div>
+<div><p class="mb-3.5 font-bold text-[#fa582d]">Mata pelajaran</p><ul><li class="mb-2.5"><a href="#pendidikan" class="text-gray-300 hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]">Akuntansi</a></li><li class="mb-2.5"><a href="#pendidikan" class="text-gray-300 hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]">Ekonomi</a></li><li class="mb-2.5"><a href="#pendidikan" class="text-gray-300 hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]">Kewirausahaan</a></li></ul></div>
+<div class="rounded-lg bg-[#262626] p-6"><p class="mb-3.5 font-bold">Lihat bagian pendidikan</p><a href="#pendidikan" class="inline-flex items-center gap-2.5 rounded-full bg-[#fa582d] px-6 py-3 font-semibold text-white transition-colors hover:bg-[#d94a22] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]">Buka</a></div></div></div></div>
+<div class="group flex h-full items-center"><a href="#pengalaman" class="py-2 text-[15px] font-medium hover:text-[#fa582d] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]">Pengalaman</a>
+<div class="absolute inset-x-0 top-20 hidden border-t border-white/10 bg-[#141414] shadow-2xl group-hover:block group-focus-within:block"><div class="mx-auto grid max-w-[1400px] grid-cols-4 gap-10 px-12 py-10">
+<div><p class="mb-3.5 font-bold text-[#fa582d]">Terbaru</p><ul><li class="mb-2.5"><a href="#pengalaman" class="text-gray-300 hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]">OMI Market</a></li><li class="mb-2.5"><a href="#pengalaman" class="text-gray-300 hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]">Dept. Industrial</a></li></ul></div>
+<div><p class="mb-3.5 font-bold text-[#fa582d]">Sebelumnya</p><ul><li class="mb-2.5"><a href="#pengalaman" class="text-gray-300 hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]">Staf Fotokopi</a></li><li class="mb-2.5"><a href="#pengalaman" class="text-gray-300 hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]">Perawat Lansia</a></li></ul></div>
+<div class="rounded-lg bg-[#262626] p-6"><p class="mb-3.5 font-bold">Lihat bagian pengalaman</p><a href="#pengalaman" class="inline-flex items-center gap-2.5 rounded-full bg-[#fa582d] px-6 py-3 font-semibold text-white transition-colors hover:bg-[#d94a22] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]">Buka</a></div></div></div></div>
+<div class="group flex h-full items-center"><a href="#keterampilan" class="py-2 text-[15px] font-medium hover:text-[#fa582d] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]">Keterampilan</a>
+<div class="absolute inset-x-0 top-20 hidden border-t border-white/10 bg-[#141414] shadow-2xl group-hover:block group-focus-within:block"><div class="mx-auto grid max-w-[1400px] grid-cols-4 gap-10 px-12 py-10">
+<div><p class="mb-3.5 font-bold text-[#fa582d]">Aplikasi Kantor</p><ul><li class="mb-2.5"><a href="#keterampilan" class="text-gray-300 hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]">Microsoft Office</a></li><li class="mb-2.5"><a href="#keterampilan" class="text-gray-300 hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]">Google Docs</a></li></ul></div>
+<div><p class="mb-3.5 font-bold text-[#fa582d]">Keuangan</p><ul><li class="mb-2.5"><a href="#keterampilan" class="text-gray-300 hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]">Analisis laporan keuangan</a></li><li class="mb-2.5"><a href="#keterampilan" class="text-gray-300 hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]">Mata pelajaran Akuntansi dan Ekonomi</a></li></ul></div>
+<div><p class="mb-3.5 font-bold text-[#fa582d]">Dokumen</p><ul><li class="mb-2.5"><a href="#keterampilan" class="text-gray-300 hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]">Manajemen dokumen</a></li><li class="mb-2.5"><a href="#keterampilan" class="text-gray-300 hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]">Sistem pengarsipan departemen</a></li></ul></div>
+<div class="rounded-lg bg-[#262626] p-6"><p class="mb-3.5 font-bold">Lihat bagian keterampilan</p><a href="#keterampilan" class="inline-flex items-center gap-2.5 rounded-full bg-[#fa582d] px-6 py-3 font-semibold text-white transition-colors hover:bg-[#d94a22] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]">Buka</a></div></div></div></div>
+<div class="group flex h-full items-center"><a href="#nilai" class="py-2 text-[15px] font-medium hover:text-[#fa582d] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]">Nilai</a>
+<div class="absolute inset-x-0 top-20 hidden border-t border-white/10 bg-[#141414] shadow-2xl group-hover:block group-focus-within:block"><div class="mx-auto grid max-w-[1400px] grid-cols-4 gap-10 px-12 py-10">
+<div><p class="mb-3.5 font-bold text-[#fa582d]">Sikap</p><ul><li class="mb-2.5"><a href="#nilai" class="text-gray-300 hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]">Disiplin</a></li><li class="mb-2.5"><a href="#nilai" class="text-gray-300 hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]">Kerja tim</a></li></ul></div>
+<div><p class="mb-3.5 font-bold text-[#fa582d]">Aktivitas</p><ul><li class="mb-2.5"><a href="#nilai" class="text-gray-300 hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]">Sekretaris kelas</a></li><li class="mb-2.5"><a href="#nilai" class="text-gray-300 hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]">Ekstrakurikuler</a></li></ul></div>
+<div class="rounded-lg bg-[#262626] p-6"><p class="mb-3.5 font-bold">Lihat bagian nilai</p><a href="#nilai" class="inline-flex items-center gap-2.5 rounded-full bg-[#fa582d] px-6 py-3 font-semibold text-white transition-colors hover:bg-[#d94a22] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]">Buka</a></div></div></div></div>
 
       </nav>
-      <div class="hidden lg:flex items-center gap-4 ml-auto">
-        <button id="searchBtn" class="icon-btn" aria-label="Cari">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+
+      <div class="ml-auto hidden items-center gap-4 lg:flex">
+        <button type="button" id="searchBtn" aria-label="Cari" class="p-2 hover:text-[#fa582d] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
         </button>
-        <button class="icon-btn" aria-label="Bahasa: Indonesia">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>
+        <button type="button" aria-label="Bahasa: Indonesia" class="p-2 hover:text-[#fa582d] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>
         </button>
         <div class="relative">
-          <button id="contactBtn" class="pill-outline">Informasi Kontak <span class="text-xs">&#9013;</span></button>
-          <div id="contactMenu" class="contact-menu hidden">
-            <a href="mailto:yakobustoda04@gmail.com">yakobustoda04@gmail.com</a>
-            <a href="tel:+6285338153194">+62 853-3815-3194</a>
-            <span>Jl. Kolonel Masturi No. 288, Bandung Barat</span>
+          <button type="button" id="contactBtn" aria-expanded="false" class="inline-flex items-center gap-2.5 rounded-full border border-white px-6 py-[11px] font-semibold text-white transition-colors hover:bg-white hover:text-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]">Informasi Kontak <span aria-hidden="true" class="text-xs">&#9013;</span></button>
+          <div id="contactMenu" class="absolute right-0 top-[52px] hidden min-w-[280px] rounded-[10px] bg-[#1f1f1f] p-3 shadow-2xl">
+            <a href="mailto:yakobustoda04@gmail.com" class="block px-3 py-2.5 text-sm text-gray-200 hover:text-[#fa582d] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]">yakobustoda04@gmail.com</a>
+            <a href="tel:+6285338153194" class="block px-3 py-2.5 text-sm text-gray-200 hover:text-[#fa582d] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]">+62 853-3815-3194</a>
+            <p class="px-3 py-2.5 text-sm text-gray-200">Jl. Kolonel Masturi No. 288, Bandung Barat</p>
           </div>
         </div>
-        <a href="#kontak" class="pill-orange">Hubungi Saya</a>
+        <a href="#kontak" class="inline-flex items-center gap-2.5 rounded-full bg-[#fa582d] px-6 py-3 font-semibold text-white transition-colors hover:bg-[#d94a22] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]">Hubungi Saya</a>
       </div>
-      <button id="menuBtn" class="lg:hidden ml-auto p-2" aria-label="Menu">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+
+      <button type="button" id="menuBtn" aria-label="Buka menu" aria-expanded="false" class="ml-auto p-2 lg:hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
       </button>
     </div>
-    <div id="mobileMenu" class="hidden lg:hidden bg-black border-t border-white/10 px-6 py-4 space-y-3 font-semibold">
-      <a href="#profil" class="block">Profil</a><a href="#pendidikan" class="block">Pendidikan</a>
-      <a href="#pengalaman" class="block">Pengalaman</a><a href="#keterampilan" class="block">Keterampilan</a>
-      <a href="#nilai" class="block">Nilai</a><a href="#kontak" class="pill-orange inline-block">Hubungi Saya</a>
-    </div>
+    <nav id="mobileMenu" aria-label="Navigasi seluler" class="hidden space-y-3 border-t border-white/10 bg-black px-6 py-4 font-semibold lg:hidden">
+      <a href="#profil" class="block focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]">Profil</a><a href="#pendidikan" class="block focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]">Pendidikan</a>
+      <a href="#pengalaman" class="block focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]">Pengalaman</a><a href="#keterampilan" class="block focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]">Keterampilan</a>
+      <a href="#nilai" class="block focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]">Nilai</a><a href="#kontak" class="inline-flex items-center gap-2.5 rounded-full bg-[#fa582d] px-6 py-3 font-semibold text-white transition-colors hover:bg-[#d94a22] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]">Hubungi Saya</a>
+    </nav>
   </header>
 
   <!-- PENCARIAN -->
-  <div id="searchModal" class="search-modal hidden">
-    <div class="search-box">
+  <div id="searchModal" role="dialog" aria-label="Pencarian" class="fixed inset-0 z-[70] hidden bg-black/90 pt-36">
+    <div class="mx-auto max-w-[900px] px-6">
       <div class="flex items-center gap-4">
-        <select class="bg-transparent border border-white/30 rounded px-3 py-3"><option>Semua</option></select>
-        <input id="searchInput" type="text" placeholder="Cari di website ini" class="flex-1 bg-transparent border-b border-white/40 py-3 outline-none text-xl">
-        <button id="searchClose" class="text-3xl" aria-label="Tutup">&times;</button>
+        <label for="searchInput" class="sr-only">Cari di website ini</label>
+        <input id="searchInput" type="text" placeholder="Cari di website ini" class="flex-1 border-b border-white/40 bg-transparent py-3 text-xl outline-none focus-visible:border-[#fa582d]">
+        <button type="button" id="searchClose" aria-label="Tutup pencarian" class="text-3xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]">&times;</button>
       </div>
     </div>
   </div>
 
-  <!-- HERO -->
-  <section id="profil" class="hero">
-    <svg class="hero-waves" viewBox="0 0 1100 520" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
-      <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#8ad3de"/><stop offset=".5" stop-color="#7be6a8"/><stop offset="1" stop-color="#ffffff"/></linearGradient></defs>
-      <path d="M0,260 C220,90 330,380 540,250 S840,110 1100,230" stroke="url(#g)" stroke-opacity="0.25" fill="none" stroke-width="1"/><path d="M0,265 C220,97 330,376 540,252 S840,115 1100,227" stroke="url(#g)" stroke-opacity="0.35" fill="none" stroke-width="1"/><path d="M0,270 C220,104 330,372 540,254 S840,120 1100,224" stroke="url(#g)" stroke-opacity="0.45" fill="none" stroke-width="1"/><path d="M0,275 C220,111 330,368 540,256 S840,125 1100,221" stroke="url(#g)" stroke-opacity="0.55" fill="none" stroke-width="1"/><path d="M0,280 C220,118 330,364 540,258 S840,130 1100,218" stroke="url(#g)" stroke-opacity="0.65" fill="none" stroke-width="1"/><path d="M0,285 C220,125 330,360 540,260 S840,135 1100,215" stroke="url(#g)" stroke-opacity="0.25" fill="none" stroke-width="1"/><path d="M0,290 C220,132 330,356 540,262 S840,140 1100,212" stroke="url(#g)" stroke-opacity="0.35" fill="none" stroke-width="1"/><path d="M0,295 C220,139 330,352 540,264 S840,145 1100,209" stroke="url(#g)" stroke-opacity="0.45" fill="none" stroke-width="1"/><path d="M0,300 C220,146 330,348 540,266 S840,150 1100,206" stroke="url(#g)" stroke-opacity="0.55" fill="none" stroke-width="1"/><path d="M0,305 C220,153 330,344 540,268 S840,155 1100,203" stroke="url(#g)" stroke-opacity="0.65" fill="none" stroke-width="1"/><path d="M0,310 C220,160 330,340 540,270 S840,160 1100,200" stroke="url(#g)" stroke-opacity="0.25" fill="none" stroke-width="1"/><path d="M0,315 C220,167 330,336 540,272 S840,165 1100,197" stroke="url(#g)" stroke-opacity="0.35" fill="none" stroke-width="1"/><path d="M0,320 C220,174 330,332 540,274 S840,170 1100,194" stroke="url(#g)" stroke-opacity="0.45" fill="none" stroke-width="1"/><path d="M0,325 C220,181 330,328 540,276 S840,175 1100,191" stroke="url(#g)" stroke-opacity="0.55" fill="none" stroke-width="1"/><path d="M0,330 C220,188 330,324 540,278 S840,180 1100,188" stroke="url(#g)" stroke-opacity="0.65" fill="none" stroke-width="1"/><path d="M0,335 C220,195 330,320 540,280 S840,185 1100,185" stroke="url(#g)" stroke-opacity="0.25" fill="none" stroke-width="1"/><path d="M0,340 C220,202 330,316 540,282 S840,190 1100,182" stroke="url(#g)" stroke-opacity="0.35" fill="none" stroke-width="1"/><path d="M0,345 C220,209 330,312 540,284 S840,195 1100,179" stroke="url(#g)" stroke-opacity="0.45" fill="none" stroke-width="1"/><path d="M0,350 C220,216 330,308 540,286 S840,200 1100,176" stroke="url(#g)" stroke-opacity="0.55" fill="none" stroke-width="1"/><path d="M0,355 C220,223 330,304 540,288 S840,205 1100,173" stroke="url(#g)" stroke-opacity="0.65" fill="none" stroke-width="1"/><path d="M0,360 C220,230 330,300 540,290 S840,210 1100,170" stroke="url(#g)" stroke-opacity="0.25" fill="none" stroke-width="1"/><path d="M0,365 C220,237 330,296 540,292 S840,215 1100,167" stroke="url(#g)" stroke-opacity="0.35" fill="none" stroke-width="1"/><path d="M0,370 C220,244 330,292 540,294 S840,220 1100,164" stroke="url(#g)" stroke-opacity="0.45" fill="none" stroke-width="1"/><path d="M0,375 C220,251 330,288 540,296 S840,225 1100,161" stroke="url(#g)" stroke-opacity="0.55" fill="none" stroke-width="1"/><path d="M0,380 C220,258 330,284 540,298 S840,230 1100,158" stroke="url(#g)" stroke-opacity="0.65" fill="none" stroke-width="1"/><path d="M0,385 C220,265 330,280 540,300 S840,235 1100,155" stroke="url(#g)" stroke-opacity="0.25" fill="none" stroke-width="1"/>
-    </svg>
-    <div class="hero-shade"></div>
-    <img src="img/foto.png" alt="Foto Yakobus Toda" class="hero-photo">
-    <div class="hero-content">
-      <p class="eyebrow">ADMINISTRASI DAN PENGELOLAAN DATA</p>
-      <h1>Rapi. Teliti. Terpercaya.</h1>
-      <h2>Saya Yakobus Toda, staf layanan dan operasional di Universitas Advent Indonesia dengan pengalaman administrasi dan pengelolaan data.</h2>
-      <div class="flex flex-wrap items-center gap-8 mt-10">
-        <a href="#pengalaman" class="pill-orange pill-lg">Lihat pengalaman <span>&rarr;</span></a>
-        <a href="#kontak" class="underline-link">Hubungi saya</a>
-      </div>
-    </div>
-  </section>
+  <main id="konten">
 
-  <!-- REKOMENDASI -->
-  <section class="bg-maroon py-10">
-    <div class="wrap">
-      <div class="flex items-center justify-between mb-6">
-        <h3 class="text-sm font-bold tracking-[0.2em]">SOROTAN</h3>
-        <div class="flex gap-3">
-          <button class="circle-btn" data-scroll="-1" aria-label="Sebelumnya">&lsaquo;</button>
-          <button class="circle-btn" data-scroll="1" aria-label="Berikutnya">&rsaquo;</button>
+    <!-- HERO -->
+    <section id="profil" aria-labelledby="judul-utama" class="relative min-h-[620px] overflow-hidden bg-black bg-[radial-gradient(circle_at_78%_55%,rgba(60,120,110,0.35),transparent_45%)]">
+      <svg class="absolute right-0 top-0 h-full w-full lg:w-[70%]" viewBox="0 0 1100 520" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+        <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#8ad3de"/><stop offset=".5" stop-color="#7be6a8"/><stop offset="1" stop-color="#ffffff"/></linearGradient></defs>
+        <path d="M0,260 C220,90 330,380 540,250 S840,110 1100,230" stroke="url(#g)" stroke-opacity="0.25" fill="none" stroke-width="1"/><path d="M0,265 C220,97 330,376 540,252 S840,115 1100,227" stroke="url(#g)" stroke-opacity="0.35" fill="none" stroke-width="1"/><path d="M0,270 C220,104 330,372 540,254 S840,120 1100,224" stroke="url(#g)" stroke-opacity="0.45" fill="none" stroke-width="1"/><path d="M0,275 C220,111 330,368 540,256 S840,125 1100,221" stroke="url(#g)" stroke-opacity="0.55" fill="none" stroke-width="1"/><path d="M0,280 C220,118 330,364 540,258 S840,130 1100,218" stroke="url(#g)" stroke-opacity="0.65" fill="none" stroke-width="1"/><path d="M0,285 C220,125 330,360 540,260 S840,135 1100,215" stroke="url(#g)" stroke-opacity="0.25" fill="none" stroke-width="1"/><path d="M0,290 C220,132 330,356 540,262 S840,140 1100,212" stroke="url(#g)" stroke-opacity="0.35" fill="none" stroke-width="1"/><path d="M0,295 C220,139 330,352 540,264 S840,145 1100,209" stroke="url(#g)" stroke-opacity="0.45" fill="none" stroke-width="1"/><path d="M0,300 C220,146 330,348 540,266 S840,150 1100,206" stroke="url(#g)" stroke-opacity="0.55" fill="none" stroke-width="1"/><path d="M0,305 C220,153 330,344 540,268 S840,155 1100,203" stroke="url(#g)" stroke-opacity="0.65" fill="none" stroke-width="1"/><path d="M0,310 C220,160 330,340 540,270 S840,160 1100,200" stroke="url(#g)" stroke-opacity="0.25" fill="none" stroke-width="1"/><path d="M0,315 C220,167 330,336 540,272 S840,165 1100,197" stroke="url(#g)" stroke-opacity="0.35" fill="none" stroke-width="1"/><path d="M0,320 C220,174 330,332 540,274 S840,170 1100,194" stroke="url(#g)" stroke-opacity="0.45" fill="none" stroke-width="1"/><path d="M0,325 C220,181 330,328 540,276 S840,175 1100,191" stroke="url(#g)" stroke-opacity="0.55" fill="none" stroke-width="1"/><path d="M0,330 C220,188 330,324 540,278 S840,180 1100,188" stroke="url(#g)" stroke-opacity="0.65" fill="none" stroke-width="1"/><path d="M0,335 C220,195 330,320 540,280 S840,185 1100,185" stroke="url(#g)" stroke-opacity="0.25" fill="none" stroke-width="1"/><path d="M0,340 C220,202 330,316 540,282 S840,190 1100,182" stroke="url(#g)" stroke-opacity="0.35" fill="none" stroke-width="1"/><path d="M0,345 C220,209 330,312 540,284 S840,195 1100,179" stroke="url(#g)" stroke-opacity="0.45" fill="none" stroke-width="1"/><path d="M0,350 C220,216 330,308 540,286 S840,200 1100,176" stroke="url(#g)" stroke-opacity="0.55" fill="none" stroke-width="1"/><path d="M0,355 C220,223 330,304 540,288 S840,205 1100,173" stroke="url(#g)" stroke-opacity="0.65" fill="none" stroke-width="1"/><path d="M0,360 C220,230 330,300 540,290 S840,210 1100,170" stroke="url(#g)" stroke-opacity="0.25" fill="none" stroke-width="1"/><path d="M0,365 C220,237 330,296 540,292 S840,215 1100,167" stroke="url(#g)" stroke-opacity="0.35" fill="none" stroke-width="1"/><path d="M0,370 C220,244 330,292 540,294 S840,220 1100,164" stroke="url(#g)" stroke-opacity="0.45" fill="none" stroke-width="1"/><path d="M0,375 C220,251 330,288 540,296 S840,225 1100,161" stroke="url(#g)" stroke-opacity="0.55" fill="none" stroke-width="1"/><path d="M0,380 C220,258 330,284 540,298 S840,230 1100,158" stroke="url(#g)" stroke-opacity="0.65" fill="none" stroke-width="1"/><path d="M0,385 C220,265 330,280 540,300 S840,235 1100,155" stroke="url(#g)" stroke-opacity="0.25" fill="none" stroke-width="1"/>
+      </svg>
+      <div class="absolute inset-0 bg-[linear-gradient(90deg,#000_25%,transparent_70%)]"></div>
+      <img src="images/foto.png" alt="Yakobus Toda berdiri menyamping dengan kemeja biru tua dan menoleh ke kanan" class="absolute bottom-0 right-[2%] h-[70%] w-auto object-contain opacity-55 drop-shadow-[0_0_40px_rgba(138,211,222,0.25)] lg:right-[12%] lg:h-[94%] lg:opacity-100">
+      <div class="relative mx-auto max-w-[1400px] px-6 pb-20 pt-24 lg:px-28 lg:pb-[120px] lg:pt-[190px]">
+        <p class="mb-[18px] text-[13px] font-semibold tracking-[0.2em]">ADMINISTRASI DAN PENGELOLAAN DATA</p>
+        <h1 id="judul-utama" class="text-[clamp(2.6rem,6vw,4.2rem)] font-medium leading-[1.1] tracking-tight">Rapi. Teliti. Terpercaya.</h1>
+        <p class="mt-[22px] max-w-[640px] text-[1.35rem] font-medium leading-snug">Saya Yakobus Toda, staf layanan dan operasional di Universitas Advent Indonesia dengan pengalaman administrasi dan pengelolaan data.</p>
+        <div class="mt-10 flex flex-wrap items-center gap-8">
+          <a href="#pengalaman" class="inline-flex items-center gap-2.5 rounded-full bg-[#fa582d] px-7 py-[18px] text-[17px] font-semibold text-white transition-colors hover:bg-[#d94a22] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]">Lihat pengalaman <span aria-hidden="true">&rarr;</span></a>
+          <a href="#kontak" class="border-b-2 border-white pb-0.5 text-[17px] font-semibold hover:border-[#fa582d] hover:text-[#fa582d] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]">Hubungi saya</a>
         </div>
       </div>
-      <div id="recTrack" class="flex gap-4 overflow-x-auto no-scrollbar scroll-smooth"><a href="#pengalaman" class="rec-card"><span>Pengalaman</span>Supervisor Department Industrial, Nov 2024 - Sept 2025</a><a href="#pengalaman" class="rec-card"><span>Angka</span>200+ mahasiswa dan 15+ dosen dikelola administrasinya</a><a href="#pengalaman" class="rec-card"><span>Efisiensi</span>Pelacakan aset naik 30% lewat sistem inventaris baru</a><a href="#pengalaman" class="rec-card"><span>Kasir</span>100+ transaksi harian di OMI Market</a><a href="#keterampilan" class="rec-card"><span>Keterampilan</span>Microsoft Office, Google Docs, dan Outlook</a><a href="#kontak" class="rec-card"><span>Kontak</span>Siap berdiskusi tentang peluang kerja</a></div>
-    </div>
-  </section>
+    </section>
 
-  <!-- SUB <div class="has-mega"><a href="#profil" class="nav-link">Profil</a><div class="mega"><div class="mega-inner">
-<div><h4>Ringkasan</h4><ul><li><a href="#profil">Profil singkat</a></li><li><a href="#profil">Angka penting</a></li></ul></div>
-<div><h4>Kontak</h4><ul><li><a href="#profil">Email</a></li><li><a href="#profil">Telepon</a></li><li><a href="#profil">Alamat</a></li></ul></div>
-<div class="mega-promo"><p>Lihat bagian profil</p><a href="#profil" class="pill-orange">Buka</a></div></div></div></div>
-<div class="has-mega"><a href="#pendidikan" class="nav-link">Pendidikan</a><div class="mega"><div class="mega-inner">
-<div><h4>Sekolah</h4><ul><li><a href="#pendidikan">SMAS Advent Nusra</a></li></ul></div>
-<div><h4>Jurusan</h4><ul><li><a href="#pendidikan">Ilmu Pengetahuan Sosial (IPS)</a></li></ul></div>
-<div><h4>Mata pelajaran</h4><ul><li><a href="#pendidikan">Akuntansi</a></li><li><a href="#pendidikan">Ekonomi</a></li><li><a href="#pendidikan">Kewirausahaan</a></li></ul></div>
-<div class="mega-promo"><p>Lihat bagian pendidikan</p><a href="#pendidikan" class="pill-orange">Buka</a></div></div></div></div>
-<div class="has-mega"><a href="#pengalaman" class="nav-link">Pengalaman</a><div class="mega"><div class="mega-inner">
-<div><h4>Terbaru</h4><ul><li><a href="#pengalaman">OMI Market</a></li><li><a href="#pengalaman">Dept. Industrial</a></li></ul></div>
-<div><h4>Sebelumnya</h4><ul><li><a href="#pengalaman">Staf Fotokopi</a></li><li><a href="#pengalaman">Perawat Lansia</a></li></ul></div>
-<div class="mega-promo"><p>Lihat bagian pengalaman</p><a href="#pengalaman" class="pill-orange">Buka</a></div></div></div></div>
-<div class="has-mega"><a href="#keterampilan" class="nav-link">Keterampilan</a><div class="mega"><div class="mega-inner">
-<div><h4>Aplikasi Kantor</h4><ul><li><a href="#keterampilan">Microsoft Office</a></li><li><a href="#keterampilan">Google Docs</a></li></ul></div>
-<div><h4>Keuangan</h4><ul><li><a href="#keterampilan">Analisis laporan keuangan</a></li><li><a href="#keterampilan">Mata pelajaran Akuntansi dan Ekonomi</a></li></ul></div>
-<div><h4>Dokumen</h4><ul><li><a href="#keterampilan">Manajemen dokumen</a></li><li><a href="#keterampilan">Sistem pengarsipan departemen</a></li></ul></div>
-<div class="mega-promo"><p>Lihat bagian keterampilan</p><a href="#keterampilan" class="pill-orange">Buka</a></div></div></div></div>
-<div class="has-mega"><a href="#nilai" class="nav-link">Nilai</a><div class="mega"><div class="mega-inner">
-<div><h4>Sikap</h4><ul><li><a href="#nilai">Disiplin</a></li><li><a href="#nilai">Kerja tim</a></li></ul></div>
-<div><h4>Aktivitas</h4><ul><li><a href="#nilai">Sekretaris kelas</a></li><li><a href="#nilai">Ekstrakurikuler</a></li></ul></div>
-<div class="mega-promo"><p>Lihat bagian nilai</p><a href="#nilai" class="pill-orange">Buka</a></div></div></div></div>
- -->
-  <div class="subnav">
-    <div class="wrap flex items-center justify-between h-14">
-      <ul class="flex gap-8 overflow-x-auto no-scrollbar font-semibold">
-        <li><a href="#ringkasan" class="sub-link">Ringkasan</a></li>
-        <li><a href="#pengalaman" class="sub-link">Pengalaman</a></li>
-        <li><a href="#pendidikan" class="sub-link">Pendidikan</a></li>
-        <li><a href="#keterampilan" class="sub-link">Keterampilan</a></li>
-        <li><a href="#kontak" class="sub-link">Kontak</a></li>
-      </ul>
-      <a href="#kontak" class="pill-orange hidden md:inline-block !py-2">Hubungi saya</a>
-    </div>
+    <!-- SOROTAN -->
+    <section aria-labelledby="judul-sorotan" class="bg-[#1c0606] py-10">
+      <div class="mx-auto w-full max-w-[1400px] px-6 md:px-12">
+        <div class="mb-6 flex items-center justify-between">
+          <h2 id="judul-sorotan" class="text-sm font-bold tracking-[0.2em]">SOROTAN</h2>
+          <div class="flex gap-3">
+            <button type="button" data-scroll="-1" aria-label="Sorotan sebelumnya" class="grid h-10 w-10 place-items-center rounded-full border border-white text-2xl leading-none text-white hover:bg-white hover:text-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]">&lsaquo;</button>
+            <button type="button" data-scroll="1" aria-label="Sorotan berikutnya" class="grid h-10 w-10 place-items-center rounded-full border border-white text-2xl leading-none text-white hover:bg-white hover:text-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]">&rsaquo;</button>
+          </div>
+        </div>
+        <div id="recTrack" class="flex gap-4 overflow-x-auto scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"><a href="#pengalaman" class="basis-[300px] flex-none rounded-lg bg-white/[0.06] p-[22px] font-semibold leading-snug transition-colors hover:bg-white/[0.14] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]"><span class="mb-2 block text-xs tracking-[0.15em] text-[#fa582d]">PENGALAMAN</span>Supervisor Department Industrial, Nov 2024 - Sept 2025</a><a href="#pengalaman" class="basis-[300px] flex-none rounded-lg bg-white/[0.06] p-[22px] font-semibold leading-snug transition-colors hover:bg-white/[0.14] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]"><span class="mb-2 block text-xs tracking-[0.15em] text-[#fa582d]">ANGKA</span>200+ mahasiswa dan 15+ dosen dikelola administrasinya</a><a href="#pengalaman" class="basis-[300px] flex-none rounded-lg bg-white/[0.06] p-[22px] font-semibold leading-snug transition-colors hover:bg-white/[0.14] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]"><span class="mb-2 block text-xs tracking-[0.15em] text-[#fa582d]">EFISIENSI</span>Pelacakan aset naik 30% lewat sistem inventaris baru</a><a href="#pengalaman" class="basis-[300px] flex-none rounded-lg bg-white/[0.06] p-[22px] font-semibold leading-snug transition-colors hover:bg-white/[0.14] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]"><span class="mb-2 block text-xs tracking-[0.15em] text-[#fa582d]">KASIR</span>100+ transaksi harian di OMI Market</a><a href="#keterampilan" class="basis-[300px] flex-none rounded-lg bg-white/[0.06] p-[22px] font-semibold leading-snug transition-colors hover:bg-white/[0.14] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]"><span class="mb-2 block text-xs tracking-[0.15em] text-[#fa582d]">KETERAMPILAN</span>Microsoft Office, Google Docs, dan Outlook</a><a href="#kontak" class="basis-[300px] flex-none rounded-lg bg-white/[0.06] p-[22px] font-semibold leading-snug transition-colors hover:bg-white/[0.14] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]"><span class="mb-2 block text-xs tracking-[0.15em] text-[#fa582d]">KONTAK</span>Siap berdiskusi tentang peluang kerja</a></div>
+      </div>
+    </section>
+
+    <!-- SUB NAV -->
+    <nav aria-label="Navigasi bagian" class="sticky top-20 z-40 border-b border-gray-200 bg-white text-black">
+      <div class="mx-auto w-full max-w-[1400px] px-6 md:px-12 flex h-14 items-center justify-between">
+        <ul class="flex gap-8 overflow-x-auto font-semibold [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"><li><a href="#ringkasan" class="block whitespace-nowrap border-b-[3px] border-transparent py-4 aria-[current=true]:border-[#fa582d] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]">Ringkasan</a></li><li><a href="#pengalaman" class="block whitespace-nowrap border-b-[3px] border-transparent py-4 aria-[current=true]:border-[#fa582d] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]">Pengalaman</a></li><li><a href="#pendidikan" class="block whitespace-nowrap border-b-[3px] border-transparent py-4 aria-[current=true]:border-[#fa582d] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]">Pendidikan</a></li><li><a href="#keterampilan" class="block whitespace-nowrap border-b-[3px] border-transparent py-4 aria-[current=true]:border-[#fa582d] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]">Keterampilan</a></li><li><a href="#kontak" class="block whitespace-nowrap border-b-[3px] border-transparent py-4 aria-[current=true]:border-[#fa582d] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]">Kontak</a></li></ul>
+        <a href="#kontak" class="hidden rounded-full bg-[#fa582d] px-6 py-2 font-semibold text-white hover:bg-[#d94a22] md:inline-block focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]">Hubungi saya</a>
+      </div>
+    </nav>
+
+    <!-- RINGKASAN -->
+    <section id="ringkasan" aria-labelledby="judul-ringkasan" class="bg-black bg-[radial-gradient(circle_at_15%_20%,rgba(250,88,45,0.25),transparent_40%),radial-gradient(circle_at_90%_80%,rgba(138,211,222,0.18),transparent_40%)] py-24">
+      <div class="mx-auto w-full max-w-[1400px] px-6 md:px-12">
+        <div class="grid gap-16 lg:grid-cols-2">
+          <div>
+            <p class="mb-[18px] text-[13px] font-semibold tracking-[0.2em]">KABAR BAIK</p>
+            <h2 id="judul-ringkasan" class="max-w-xl text-4xl font-bold leading-tight md:text-5xl">Administrasi yang teratur, hasil yang terukur.</h2>
+          </div>
+          <div class="grid content-center gap-10 sm:grid-cols-2"><div><p class="text-6xl font-extrabold leading-none"><span class="counter" data-target="200">0</span>+</p><p class="mt-2 text-gray-300">mahasiswa dikelola administrasinya</p></div><div><p class="text-6xl font-extrabold leading-none"><span class="counter" data-target="15">0</span>+</p><p class="mt-2 text-gray-300">dosen dilayani</p></div><div><p class="text-6xl font-extrabold leading-none"><span class="counter" data-target="30">0</span>%</p><p class="mt-2 text-gray-300">peningkatan efisiensi pelacakan aset</p></div><div><p class="text-6xl font-extrabold leading-none"><span class="counter" data-target="100">0</span>+</p><p class="mt-2 text-gray-300">transaksi harian di OMI Market</p></div></div>
+        </div>
+        <div class="mt-20 grid gap-10 border-t border-white/15 pt-14 sm:grid-cols-3"><div><p class="text-6xl font-extrabold leading-none"><span class="counter" data-target="100">0</span>%</p><p class="mt-2 text-gray-300">akurasi penggandaan dan pengarsipan</p></div><div><p class="text-6xl font-extrabold leading-none"><span class="counter" data-target="30">0</span>+</p><p class="mt-2 text-gray-300">pelanggan dilayani setiap hari</p></div><div><p class="text-6xl font-extrabold leading-none"><span class="counter" data-target="5">0</span></p><p class="mt-2 text-gray-300">jenis mesin kantor dioperasikan</p></div></div>
+      </div>
+    </section>
+
+    <!-- MENGAPA -->
+    <section aria-labelledby="judul-mengapa" class="bg-[#141414] py-24">
+      <div class="mx-auto w-full max-w-[1400px] px-6 md:px-12">
+        <p class="mb-[18px] text-[13px] font-semibold tracking-[0.2em]">MENGAPA YAKOBUS TODA</p>
+        <h2 id="judul-mengapa" class="max-w-4xl text-4xl font-bold leading-tight md:text-5xl">Teliti dalam dokumen, ramah kepada pelanggan, dan siap bekerja dalam tim.</h2>
+        <a href="#pengalaman" class="mt-8 inline-flex items-center gap-2.5 rounded-full bg-[#fa582d] px-6 py-3 font-semibold text-white transition-colors hover:bg-[#d94a22] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]">Lihat pengalaman saya</a>
+        <div class="mt-16 grid gap-10 md:grid-cols-3"><div class="border-t-2 border-[#fa582d] pt-6"><p class="text-5xl font-extrabold"><span class="counter" data-target="100">0</span>%</p><h3 class="mt-3 font-bold">akurasi penggandaan dan pengarsipan</h3><p class="mt-2 text-gray-300">Dokumen penting dikelola dengan teliti sebagai Staf Fotokopi.</p></div><div class="border-t-2 border-[#fa582d] pt-6"><p class="text-5xl font-extrabold"><span class="counter" data-target="200">0</span>+</p><h3 class="mt-3 font-bold">mahasiswa dilayani administrasinya</h3><p class="mt-2 text-gray-300">Bersama 15+ dosen di Department Industrial.</p></div><div class="border-t-2 border-[#fa582d] pt-6"><p class="text-5xl font-extrabold"><span class="counter" data-target="100">0</span>+</p><h3 class="mt-3 font-bold">transaksi harian diproses</h3><p class="mt-2 text-gray-300">Tunai dan non-tunai lewat sistem POS di OMI Market.</p></div></div>
+      </div>
+    </section>
+
+    <!-- PENGALAMAN -->
+    <section id="pengalaman" aria-labelledby="judul-pengalaman" class="bg-black py-24">
+      <div class="mx-auto w-full max-w-[1400px] px-6 md:px-12">
+        <h2 id="judul-pengalaman" class="mb-12 max-w-3xl text-4xl font-bold md:text-5xl">Pengalaman kerja saya</h2>
+        <div class="mb-12"><div role="tablist" data-group="exp" class="flex gap-8 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ">
+  <button type="button" role="tab" id="tab-omi" aria-controls="omi" data-tab="omi" aria-selected="true" class="whitespace-nowrap border-b-[3px] border-white/15 pb-4 text-[17px] font-semibold text-gray-400 aria-selected:border-[#fa582d] aria-selected:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]">OMI Market</button>
+  <button type="button" role="tab" id="tab-dept" aria-controls="dept" data-tab="dept" aria-selected="false" class="whitespace-nowrap border-b-[3px] border-white/15 pb-4 text-[17px] font-semibold text-gray-400 aria-selected:border-[#fa582d] aria-selected:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]">Dept. Industrial</button>
+  <button type="button" role="tab" id="tab-foto" aria-controls="foto" data-tab="foto" aria-selected="false" class="whitespace-nowrap border-b-[3px] border-white/15 pb-4 text-[17px] font-semibold text-gray-400 aria-selected:border-[#fa582d] aria-selected:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]">Staf Fotokopi</button>
+  <button type="button" role="tab" id="tab-rawat" aria-controls="rawat" data-tab="rawat" aria-selected="false" class="whitespace-nowrap border-b-[3px] border-white/15 pb-4 text-[17px] font-semibold text-gray-400 aria-selected:border-[#fa582d] aria-selected:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]">Perawat Lansia</button>
+</div>
+</div>
+        <div role="tabpanel" id="omi" aria-labelledby="tab-omi" data-group="exp" class="">
+<div class="grid items-start gap-14 lg:grid-cols-2">
+  <div>
+    <h3 class="text-3xl font-bold md:text-4xl">Staf Layanan & Operasional</h3>
+    <p class="mt-2 font-semibold text-[#fa582d]">OMI Market - Universitas Advent Indonesia</p>
+    <p class="text-gray-300">Sept 2025 - April 2026</p>
+    <p class="mt-6 text-lg leading-relaxed text-gray-200">Mengelola kasir dan melayani pelanggan di toko kampus, sambil menjaga ketersediaan barang dan kebersihan toko.</p>
+    <div class="my-9 flex flex-wrap gap-10"><div><p class="text-5xl font-extrabold leading-none"><span class="counter" data-target="100">0</span>+</p><p class="mt-2 text-gray-300">transaksi harian, tunai dan non-tunai</p></div></div>
+    <a href="#kontak" class="inline-flex items-center gap-2.5 rounded-full bg-[#fa582d] px-6 py-3 font-semibold text-white transition-colors hover:bg-[#d94a22] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]">Hubungi saya</a>
   </div>
+  <div class="rounded-xl border border-white/10 bg-gradient-to-br from-[#1f1f1f] to-[#0a0a0a] p-8">
+    <h4 class="mb-5 text-[13px] font-bold tracking-[0.2em] text-gray-300">RINCIAN TUGAS</h4>
+    <ul><li class="mb-4 flex gap-3.5 leading-normal text-gray-200"><span class="mt-2 h-2.5 w-2.5 flex-none rounded-full bg-[#fa582d]"></span>Mengelola sistem Point of Sale (POS) secara akurat untuk 100+ transaksi harian (tunai dan non-tunai)</li><li class="mb-4 flex gap-3.5 leading-normal text-gray-200"><span class="mt-2 h-2.5 w-2.5 flex-none rounded-full bg-[#fa582d]"></span>Memberikan layanan pelanggan yang prima, menangani pertanyaan, dan menyelesaikan keluhan</li><li class="mb-4 flex gap-3.5 leading-normal text-gray-200"><span class="mt-2 h-2.5 w-2.5 flex-none rounded-full bg-[#fa582d]"></span>Menata display produk dan memeriksa stok secara rutin agar tidak terjadi kekurangan barang</li><li class="mb-4 flex gap-3.5 leading-normal text-gray-200"><span class="mt-2 h-2.5 w-2.5 flex-none rounded-full bg-[#fa582d]"></span>Membantu penerimaan barang dari pemasok dan memastikan standar kebersihan serta operasional toko terpenuhi</li></ul>
+  </div>
+</div>
+</div>
+<div role="tabpanel" id="dept" aria-labelledby="tab-dept" data-group="exp" class="hidden">
+<div class="grid items-start gap-14 lg:grid-cols-2">
+  <div>
+    <h3 class="text-3xl font-bold md:text-4xl">Supervisor Department Industrial</h3>
+    <p class="mt-2 font-semibold text-[#fa582d]">Universitas Advent Indonesia</p>
+    <p class="text-gray-300">Nov 2024 - Sept 2025</p>
+    <p class="mt-6 text-lg leading-relaxed text-gray-200">Mengelola administrasi departemen, mulai dari jadwal, dokumentasi, pengarsipan, hingga komunikasi antara fakultas, staf, dan mahasiswa.</p>
+    <div class="my-9 flex flex-wrap gap-10"><div><p class="text-5xl font-extrabold leading-none"><span class="counter" data-target="15">0</span>+</p><p class="mt-2 text-gray-300">dosen</p></div><div><p class="text-5xl font-extrabold leading-none"><span class="counter" data-target="200">0</span>+</p><p class="mt-2 text-gray-300">mahasiswa</p></div><div><p class="text-5xl font-extrabold leading-none"><span class="counter" data-target="30">0</span>%</p><p class="mt-2 text-gray-300">efisiensi pelacakan aset</p></div></div>
+    <a href="#kontak" class="inline-flex items-center gap-2.5 rounded-full bg-[#fa582d] px-6 py-3 font-semibold text-white transition-colors hover:bg-[#d94a22] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]">Hubungi saya</a>
+  </div>
+  <div class="rounded-xl border border-white/10 bg-gradient-to-br from-[#1f1f1f] to-[#0a0a0a] p-8">
+    <h4 class="mb-5 text-[13px] font-bold tracking-[0.2em] text-gray-300">RINCIAN TUGAS</h4>
+    <ul><li class="mb-4 flex gap-3.5 leading-normal text-gray-200"><span class="mt-2 h-2.5 w-2.5 flex-none rounded-full bg-[#fa582d]"></span>Mengelola sistem administrasi departemen: jadwal, dokumentasi, dan pengarsipan untuk 15+ dosen dan 200+ mahasiswa</li><li class="mb-4 flex gap-3.5 leading-normal text-gray-200"><span class="mt-2 h-2.5 w-2.5 flex-none rounded-full bg-[#fa582d]"></span>Mengembangkan sistem pencatatan inventaris yang meningkatkan efisiensi pelacakan aset sebesar 30%</li><li class="mb-4 flex gap-3.5 leading-normal text-gray-200"><span class="mt-2 h-2.5 w-2.5 flex-none rounded-full bg-[#fa582d]"></span>Mengkoordinasikan komunikasi antara fakultas, staf, dan mahasiswa</li><li class="mb-4 flex gap-3.5 leading-normal text-gray-200"><span class="mt-2 h-2.5 w-2.5 flex-none rounded-full bg-[#fa582d]"></span>Menyusun dan mendistribusikan laporan bulanan/semester tepat waktu</li><li class="mb-4 flex gap-3.5 leading-normal text-gray-200"><span class="mt-2 h-2.5 w-2.5 flex-none rounded-full bg-[#fa582d]"></span>Mengatur pertemuan departemen dan mencatat notulensi secara komprehensif</li></ul>
+  </div>
+</div>
+</div>
+<div role="tabpanel" id="foto" aria-labelledby="tab-foto" data-group="exp" class="hidden">
+<div class="grid items-start gap-14 lg:grid-cols-2">
+  <div>
+    <h3 class="text-3xl font-bold md:text-4xl">Staf Fotokopi</h3>
+    <p class="mt-2 font-semibold text-[#fa582d]">Universitas Advent Indonesia</p>
+    <p class="text-gray-300">Okt 2023 - Okt 2024</p>
+    <p class="mt-6 text-lg leading-relaxed text-gray-200">Menangani dokumen penting dan melayani pelanggan setiap hari dengan teliti, profesional, dan ramah.</p>
+    <div class="my-9 flex flex-wrap gap-10"><div><p class="text-5xl font-extrabold leading-none"><span class="counter" data-target="100">0</span>%</p><p class="mt-2 text-gray-300">akurasi penggandaan dan pengarsipan</p></div><div><p class="text-5xl font-extrabold leading-none"><span class="counter" data-target="30">0</span>+</p><p class="mt-2 text-gray-300">pelanggan setiap hari</p></div><div><p class="text-5xl font-extrabold leading-none"><span class="counter" data-target="5">0</span></p><p class="mt-2 text-gray-300">jenis mesin kantor</p></div></div>
+    <a href="#kontak" class="inline-flex items-center gap-2.5 rounded-full bg-[#fa582d] px-6 py-3 font-semibold text-white transition-colors hover:bg-[#d94a22] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]">Hubungi saya</a>
+  </div>
+  <div class="rounded-xl border border-white/10 bg-gradient-to-br from-[#1f1f1f] to-[#0a0a0a] p-8">
+    <h4 class="mb-5 text-[13px] font-bold tracking-[0.2em] text-gray-300">RINCIAN TUGAS</h4>
+    <ul><li class="mb-4 flex gap-3.5 leading-normal text-gray-200"><span class="mt-2 h-2.5 w-2.5 flex-none rounded-full bg-[#fa582d]"></span>Mengelola dokumen penting dengan teliti, memastikan 100% akurasi penggandaan dan pengarsipan</li><li class="mb-4 flex gap-3.5 leading-normal text-gray-200"><span class="mt-2 h-2.5 w-2.5 flex-none rounded-full bg-[#fa582d]"></span>Melayani 30+ pelanggan setiap hari dengan profesional dan ramah</li><li class="mb-4 flex gap-3.5 leading-normal text-gray-200"><span class="mt-2 h-2.5 w-2.5 flex-none rounded-full bg-[#fa582d]"></span>Mengoperasikan dan memelihara 5 jenis mesin kantor (fotokopi, pemindai, printer)</li><li class="mb-4 flex gap-3.5 leading-normal text-gray-200"><span class="mt-2 h-2.5 w-2.5 flex-none rounded-full bg-[#fa582d]"></span>Menangani administrasi sederhana: pencatatan pesanan dan perhitungan biaya</li><li class="mb-4 flex gap-3.5 leading-normal text-gray-200"><span class="mt-2 h-2.5 w-2.5 flex-none rounded-full bg-[#fa582d]"></span>Mengkoordinasikan jadwal pengambilan dan pengiriman dokumen agar tepat waktu</li></ul>
+  </div>
+</div>
+</div>
+<div role="tabpanel" id="rawat" aria-labelledby="tab-rawat" data-group="exp" class="hidden">
+<div class="grid items-start gap-14 lg:grid-cols-2">
+  <div>
+    <h3 class="text-3xl font-bold md:text-4xl">Perawat Lansia</h3>
+    <p class="mt-2 font-semibold text-[#fa582d]">Perawatan lansia</p>
+    <p class="text-gray-300">Okt 2022 - Okt 2023</p>
+    <p class="mt-6 text-lg leading-relaxed text-gray-200">Mengatur jadwal perawatan dan melaporkan kondisi pasien secara akurat kepada tim medis.</p>
+    <div class="my-9 flex flex-wrap gap-10"><div><p class="text-5xl font-extrabold leading-none"><span class="counter" data-target="12">0</span></p><p class="mt-2 text-gray-300">bulan masa kerja</p></div></div>
+    <a href="#kontak" class="inline-flex items-center gap-2.5 rounded-full bg-[#fa582d] px-6 py-3 font-semibold text-white transition-colors hover:bg-[#d94a22] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]">Hubungi saya</a>
+  </div>
+  <div class="rounded-xl border border-white/10 bg-gradient-to-br from-[#1f1f1f] to-[#0a0a0a] p-8">
+    <h4 class="mb-5 text-[13px] font-bold tracking-[0.2em] text-gray-300">RINCIAN TUGAS</h4>
+    <ul><li class="mb-4 flex gap-3.5 leading-normal text-gray-200"><span class="mt-2 h-2.5 w-2.5 flex-none rounded-full bg-[#fa582d]"></span>Mengkoordinasikan jadwal perawatan secara efisien dengan sistem penjadwalan digital</li><li class="mb-4 flex gap-3.5 leading-normal text-gray-200"><span class="mt-2 h-2.5 w-2.5 flex-none rounded-full bg-[#fa582d]"></span>Mencatat dan melaporkan perubahan kondisi pasien secara akurat kepada tim medis</li><li class="mb-4 flex gap-3.5 leading-normal text-gray-200"><span class="mt-2 h-2.5 w-2.5 flex-none rounded-full bg-[#fa582d]"></span>Menyusun laporan bulanan mengenai status pasien dan penggunaan obat-obatan</li></ul>
+  </div>
+</div>
+</div>
 
-  <!-- RINGKASAN -->
-  <section id="ringkasan" class="stats-bg py-24">
-    <div class="wrap">
-      <div class="grid lg:grid-cols-2 gap-16">
+        <div class="mt-20 border-t border-white/15 pt-10">
+          <h3 class="mb-6 text-sm font-bold tracking-[0.2em] text-gray-300">TEMPAT SAYA BERKONTRIBUSI</h3>
+          <div class="grid grid-cols-2 gap-4 lg:grid-cols-4"><div class="grid min-h-20 place-items-center rounded-lg border border-white/20 p-3 text-center font-bold text-gray-300">Universitas Advent Indonesia</div><div class="grid min-h-20 place-items-center rounded-lg border border-white/20 p-3 text-center font-bold text-gray-300">OMI Market</div><div class="grid min-h-20 place-items-center rounded-lg border border-white/20 p-3 text-center font-bold text-gray-300">Department Industrial</div><div class="grid min-h-20 place-items-center rounded-lg border border-white/20 p-3 text-center font-bold text-gray-300">SMAS Advent Nusra</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PENDIDIKAN -->
+    <section id="pendidikan" aria-labelledby="judul-pendidikan" class="bg-[linear-gradient(120deg,#0d2a30,#000_70%)] py-24">
+      <div class="mx-auto w-full max-w-[1400px] px-6 md:px-12 grid items-center gap-16 lg:grid-cols-2">
         <div>
-          <p class="eyebrow">KABAR BAIK</p>
-          <h2 class="text-4xl md:text-5xl font-bold leading-tight max-w-xl">Administrasi yang teratur, hasil yang terukur.</h2>
+          <h2 id="judul-pendidikan" class="text-4xl font-bold leading-tight md:text-5xl">Berbekal pendidikan yang relevan.</h2>
+          <p class="mb-[18px] mt-10 text-[13px] font-semibold tracking-[0.2em]">SMAS</p>
+          <h3 class="text-3xl font-bold">SMAS Advent Nusra</h3>
+          <p class="mt-2 text-lg text-gray-200">2019 - 2022 | Jurusan Ilmu Pengetahuan Sosial (IPS)</p>
+          <a href="#keterampilan" class="mt-8 inline-flex items-center gap-2.5 rounded-full bg-[#fa582d] px-6 py-3 font-semibold text-white transition-colors hover:bg-[#d94a22] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]">Lihat keterampilan</a>
         </div>
-        <div class="grid sm:grid-cols-2 gap-10 content-center">
-          <div><div class="text-6xl font-extrabold leading-none"><span class="counter" data-target="200" data-suffix="+">0</span>+</div><p class="mt-2 text-gray-400">mahasiswa dikelola administrasinya</p></div><div><div class="text-6xl font-extrabold leading-none"><span class="counter" data-target="15" data-suffix="+">0</span>+</div><p class="mt-2 text-gray-400">dosen dilayani</p></div><div><div class="text-6xl font-extrabold leading-none"><span class="counter" data-target="30" data-suffix="%">0</span>%</div><p class="mt-2 text-gray-400">peningkatan efisiensi pelacakan aset</p></div><div><div class="text-6xl font-extrabold leading-none"><span class="counter" data-target="100" data-suffix="+">0</span>+</div><p class="mt-2 text-gray-400">transaksi harian di OMI Market</p></div>
-        </div>
-      </div>
-      <div class="grid sm:grid-cols-3 gap-10 mt-20 pt-14 border-t border-white/15">
-        <div><div class="text-6xl font-extrabold leading-none"><span class="counter" data-target="100" data-suffix="%">0</span>%</div><p class="mt-2 text-gray-400">akurasi penggandaan dan pengarsipan</p></div><div><div class="text-6xl font-extrabold leading-none"><span class="counter" data-target="30" data-suffix="+">0</span>+</div><p class="mt-2 text-gray-400">pelanggan dilayani setiap hari</p></div><div><div class="text-6xl font-extrabold leading-none"><span class="counter" data-target="5" data-suffix="">0</span></div><p class="mt-2 text-gray-400">jenis mesin kantor dioperasikan</p></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- MENGAPA -->
-  <section class="bg-night py-24">
-    <div class="wrap">
-      <p class="eyebrow">MENGAPA YAKOBUS TODA</p>
-      <h2 class="text-4xl md:text-5xl font-bold leading-tight max-w-4xl">Teliti dalam dokumen, ramah kepada pelanggan, dan siap bekerja dalam tim.</h2>
-      <a href="#pengalaman" class="pill-orange mt-8 inline-block">Lihat pengalaman saya</a>
-      <div class="grid md:grid-cols-3 gap-10 mt-16">
-        <div class="why-item"><div class="text-5xl font-extrabold"><span class="counter" data-target="100" data-suffix="%">0</span>%</div><p class="font-bold mt-3">akurasi penggandaan dan pengarsipan</p><p class="text-gray-400 mt-2">Dokumen penting dikelola dengan teliti sebagai Staf Fotokopi.</p></div>
-        <div class="why-item"><div class="text-5xl font-extrabold"><span class="counter" data-target="200" data-suffix="+">0</span>+</div><p class="font-bold mt-3">mahasiswa dilayani administrasinya</p><p class="text-gray-400 mt-2">Bersama 15+ dosen di Department Industrial.</p></div>
-        <div class="why-item"><div class="text-5xl font-extrabold"><span class="counter" data-target="100" data-suffix="+">0</span>+</div><p class="font-bold mt-3">transaksi harian diproses</p><p class="text-gray-400 mt-2">Tunai dan non-tunai lewat sistem POS di OMI Market.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- PENGALAMAN -->
-  <section id="pengalaman" class="bg-black py-24">
-    <div class="wrap">
-      <h2 class="text-4xl md:text-5xl font-bold max-w-3xl mb-12">Pengalaman kerja saya</h2>
-      <div class="border-b border-white/20 mb-12"><div class="tab-list flex gap-8 overflow-x-auto no-scrollbar" data-group="exp">
-  <button class="tab-line active" data-tab="omi">OMI Market</button>
-  <button class="tab-line" data-tab="dept">Dept. Industrial</button>
-  <button class="tab-line" data-tab="foto">Staf Fotokopi</button>
-  <button class="tab-line" data-tab="rawat">Perawat Lansia</button>
-</div>
-</div>
-      <div class="tab-panel" id="omi" data-group="exp">
-<div class="grid lg:grid-cols-2 gap-14 items-start">
-  <div>
-    <h3 class="text-3xl md:text-4xl font-bold">Staf Layanan & Operasional</h3>
-    <p class="mt-2 text-orange font-semibold">OMI Market - Universitas Advent Indonesia</p>
-    <p class="text-gray-400">Sept 2025 - April 2026</p>
-    <p class="mt-6 text-lg leading-relaxed text-gray-300">Mengelola kasir dan melayani pelanggan di toko kampus, sambil menjaga ketersediaan barang dan kebersihan toko.</p>
-    <div class="flex flex-wrap gap-10 my-9"><div><div class="text-5xl font-extrabold leading-none"><span class="counter" data-target="100" data-suffix="+">0</span>+</div><p class="mt-2 text-gray-400">transaksi harian, tunai dan non-tunai</p></div></div>
-    <a href="#kontak" class="pill-orange">Hubungi saya</a>
-  </div>
-  <div class="detail-card"><h4>Rincian tugas</h4><ul><li><span class="check"></span>Mengelola sistem Point of Sale (POS) secara akurat untuk 100+ transaksi harian (tunai dan non-tunai)</li><li><span class="check"></span>Memberikan layanan pelanggan yang prima, menangani pertanyaan, dan menyelesaikan keluhan</li><li><span class="check"></span>Menata display produk dan memeriksa stok secara rutin agar tidak terjadi kekurangan barang</li><li><span class="check"></span>Membantu penerimaan barang dari pemasok dan memastikan standar kebersihan serta operasional toko terpenuhi</li></ul></div>
-</div>
-</div>
-<div class="tab-panel hidden" id="dept" data-group="exp">
-<div class="grid lg:grid-cols-2 gap-14 items-start">
-  <div>
-    <h3 class="text-3xl md:text-4xl font-bold">Supervisor Department Industrial</h3>
-    <p class="mt-2 text-orange font-semibold">Universitas Advent Indonesia</p>
-    <p class="text-gray-400">Nov 2024 - Sept 2025</p>
-    <p class="mt-6 text-lg leading-relaxed text-gray-300">Mengelola administrasi departemen, mulai dari jadwal, dokumentasi, pengarsipan, hingga komunikasi antara fakultas, staf, dan mahasiswa.</p>
-    <div class="flex flex-wrap gap-10 my-9"><div><div class="text-5xl font-extrabold leading-none"><span class="counter" data-target="15" data-suffix="+">0</span>+</div><p class="mt-2 text-gray-400">dosen</p></div><div><div class="text-5xl font-extrabold leading-none"><span class="counter" data-target="200" data-suffix="+">0</span>+</div><p class="mt-2 text-gray-400">mahasiswa</p></div><div><div class="text-5xl font-extrabold leading-none"><span class="counter" data-target="30" data-suffix="%">0</span>%</div><p class="mt-2 text-gray-400">efisiensi pelacakan aset</p></div></div>
-    <a href="#kontak" class="pill-orange">Hubungi saya</a>
-  </div>
-  <div class="detail-card"><h4>Rincian tugas</h4><ul><li><span class="check"></span>Mengelola sistem administrasi departemen: jadwal, dokumentasi, dan pengarsipan untuk 15+ dosen dan 200+ mahasiswa</li><li><span class="check"></span>Mengembangkan sistem pencatatan inventaris yang meningkatkan efisiensi pelacakan aset sebesar 30%</li><li><span class="check"></span>Mengkoordinasikan komunikasi antara fakultas, staf, dan mahasiswa</li><li><span class="check"></span>Menyusun dan mendistribusikan laporan bulanan/semester tepat waktu</li><li><span class="check"></span>Mengatur pertemuan departemen dan mencatat notulensi secara komprehensif</li></ul></div>
-</div>
-</div>
-<div class="tab-panel hidden" id="foto" data-group="exp">
-<div class="grid lg:grid-cols-2 gap-14 items-start">
-  <div>
-    <h3 class="text-3xl md:text-4xl font-bold">Staf Fotokopi</h3>
-    <p class="mt-2 text-orange font-semibold">Universitas Advent Indonesia</p>
-    <p class="text-gray-400">Okt 2023 - Okt 2024</p>
-    <p class="mt-6 text-lg leading-relaxed text-gray-300">Menangani dokumen penting dan melayani pelanggan setiap hari dengan teliti, profesional, dan ramah.</p>
-    <div class="flex flex-wrap gap-10 my-9"><div><div class="text-5xl font-extrabold leading-none"><span class="counter" data-target="100" data-suffix="%">0</span>%</div><p class="mt-2 text-gray-400">akurasi penggandaan dan pengarsipan</p></div><div><div class="text-5xl font-extrabold leading-none"><span class="counter" data-target="30" data-suffix="+">0</span>+</div><p class="mt-2 text-gray-400">pelanggan setiap hari</p></div><div><div class="text-5xl font-extrabold leading-none"><span class="counter" data-target="5" data-suffix="">0</span></div><p class="mt-2 text-gray-400">jenis mesin kantor</p></div></div>
-    <a href="#kontak" class="pill-orange">Hubungi saya</a>
-  </div>
-  <div class="detail-card"><h4>Rincian tugas</h4><ul><li><span class="check"></span>Mengelola dokumen penting dengan teliti, memastikan 100% akurasi penggandaan dan pengarsipan</li><li><span class="check"></span>Melayani 30+ pelanggan setiap hari dengan profesional dan ramah</li><li><span class="check"></span>Mengoperasikan dan memelihara 5 jenis mesin kantor (fotokopi, pemindai, printer)</li><li><span class="check"></span>Menangani administrasi sederhana: pencatatan pesanan dan perhitungan biaya</li><li><span class="check"></span>Mengkoordinasikan jadwal pengambilan dan pengiriman dokumen agar tepat waktu</li></ul></div>
-</div>
-</div>
-<div class="tab-panel hidden" id="rawat" data-group="exp">
-<div class="grid lg:grid-cols-2 gap-14 items-start">
-  <div>
-    <h3 class="text-3xl md:text-4xl font-bold">Perawat Lansia</h3>
-    <p class="mt-2 text-orange font-semibold">Perawatan lansia</p>
-    <p class="text-gray-400">Okt 2022 - Okt 2023</p>
-    <p class="mt-6 text-lg leading-relaxed text-gray-300">Mengatur jadwal perawatan dan melaporkan kondisi pasien secara akurat kepada tim medis.</p>
-    <div class="flex flex-wrap gap-10 my-9"><div><div class="text-5xl font-extrabold leading-none"><span class="counter" data-target="12" data-suffix="">0</span></div><p class="mt-2 text-gray-400">bulan masa kerja</p></div></div>
-    <a href="#kontak" class="pill-orange">Hubungi saya</a>
-  </div>
-  <div class="detail-card"><h4>Rincian tugas</h4><ul><li><span class="check"></span>Mengkoordinasikan jadwal perawatan secara efisien dengan sistem penjadwalan digital</li><li><span class="check"></span>Mencatat dan melaporkan perubahan kondisi pasien secara akurat kepada tim medis</li><li><span class="check"></span>Menyusun laporan bulanan mengenai status pasien dan penggunaan obat-obatan</li></ul></div>
-</div>
-</div>
-
-      <div class="mt-20 pt-10 border-t border-white/15">
-        <p class="text-sm font-bold tracking-[0.2em] text-gray-400 mb-6">TEMPAT SAYA BERKONTRIBUSI</p>
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4"><div class="logo-box">Universitas Advent Indonesia</div><div class="logo-box">OMI Market</div><div class="logo-box">Department Industrial</div><div class="logo-box">SMAS Advent Nusra</div></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- PENDIDIKAN -->
-  <section id="pendidikan" class="edu-bg py-24">
-    <div class="wrap grid lg:grid-cols-2 gap-16 items-center">
-      <div>
-        <h2 class="text-4xl md:text-5xl font-bold leading-tight">Berbekal pendidikan yang relevan.</h2>
-        <p class="eyebrow mt-10">SMAS</p>
-        <h3 class="text-3xl font-bold">SMAS Advent Nusra</h3>
-        <p class="text-gray-300 mt-2 text-lg">2019 - 2022 | Jurusan Ilmu Pengetahuan Sosial (IPS)</p>
-        <a href="#keterampilan" class="pill-orange mt-8 inline-block">Lihat keterampilan</a>
-      </div>
-      <div class="grid grid-cols-2 gap-10">
-        <div><div class="text-6xl font-extrabold">3</div><p class="text-gray-300 mt-2">tahun masa belajar</p></div>
-        <div><div class="text-6xl font-extrabold">3</div><p class="text-gray-300 mt-2">mata pelajaran relevan</p></div>
-        <div class="col-span-2"><p class="text-sm font-bold tracking-[0.2em] text-gray-400 mb-3">MATA PELAJARAN YANG RELEVAN</p><p class="text-2xl font-semibold">Akuntansi, Ekonomi, Kewirausahaan</p></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- KETERAMPILAN -->
-  <section id="keterampilan" class="skill-bg py-24">
-    <div class="wrap">
-      <h2 class="text-4xl md:text-5xl font-bold max-w-3xl mb-10">Keterampilan untuk pekerjaan sehari-hari.</h2>
-      <div class="tab-list flex gap-8 overflow-x-auto no-scrollbar" data-group="skill">
-  <button class="tab-pill active" data-tab="sk0">Aplikasi Kantor</button>
-  <button class="tab-pill" data-tab="sk1">Keuangan</button>
-  <button class="tab-pill" data-tab="sk2">Dokumen</button>
-  <button class="tab-pill" data-tab="sk3">Data</button>
-  <button class="tab-pill" data-tab="sk4">Pelanggan</button>
-  <button class="tab-pill" data-tab="sk5">Sikap Kerja</button>
-  <button class="tab-pill" data-tab="sk6">Bahasa</button>
-</div>
-
-      <div class="mt-10"><div class="tab-panel" id="sk0" data-group="skill">
-<ul class="link-list"><li><a href="#kontak">Microsoft Office<span>&rarr;</span></a></li><li><a href="#kontak">Google Docs<span>&rarr;</span></a></li><li><a href="#kontak">Outlook<span>&rarr;</span></a></li></ul>
-</div>
-<div class="tab-panel hidden" id="sk1" data-group="skill">
-<ul class="link-list"><li><a href="#kontak">Analisis laporan keuangan<span>&rarr;</span></a></li><li><a href="#kontak">Mata pelajaran Akuntansi dan Ekonomi<span>&rarr;</span></a></li><li><a href="#kontak">Perhitungan biaya pesanan<span>&rarr;</span></a></li></ul>
-</div>
-<div class="tab-panel hidden" id="sk2" data-group="skill">
-<ul class="link-list"><li><a href="#kontak">Manajemen dokumen<span>&rarr;</span></a></li><li><a href="#kontak">Sistem pengarsipan departemen<span>&rarr;</span></a></li><li><a href="#kontak">Penggandaan dan pengarsipan akurat<span>&rarr;</span></a></li></ul>
-</div>
-<div class="tab-panel hidden" id="sk3" data-group="skill">
-<ul class="link-list"><li><a href="#kontak">Administrasi data<span>&rarr;</span></a></li><li><a href="#kontak">Pencatatan inventaris<span>&rarr;</span></a></li><li><a href="#kontak">Laporan bulanan dan semester<span>&rarr;</span></a></li></ul>
-</div>
-<div class="tab-panel hidden" id="sk4" data-group="skill">
-<ul class="link-list"><li><a href="#kontak">Melayani 30+ pelanggan setiap hari<span>&rarr;</span></a></li><li><a href="#kontak">Menangani pertanyaan dan keluhan<span>&rarr;</span></a></li><li><a href="#kontak">Sistem POS dengan 100+ transaksi harian<span>&rarr;</span></a></li></ul>
-</div>
-<div class="tab-panel hidden" id="sk5" data-group="skill">
-<ul class="link-list"><li><a href="#kontak">Disiplin<span>&rarr;</span></a></li><li><a href="#kontak">Mampu bekerja dengan baik dalam tim<span>&rarr;</span></a></li><li><a href="#kontak">Pengalaman sebagai sekretaris kelas<span>&rarr;</span></a></li></ul>
-</div>
-<div class="tab-panel hidden" id="sk6" data-group="skill">
-<ul class="link-list"><li><a href="#kontak">Bahasa Indonesia<span>&rarr;</span></a></li></ul>
-</div>
-</div>
-    </div>
-  </section>
-
-  <!-- PROFIL -->
-  <section class="bg-night py-28">
-    <div class="wrap grid lg:grid-cols-2 gap-14 items-center">
-      <div>
-        <h2 class="text-4xl md:text-5xl font-bold leading-tight">Profil singkat saya.</h2>
-        <a href="#kontak" class="pill-outline mt-8 inline-block">Hubungi saya</a>
-      </div>
-      <div class="profile-card">
-        <p>Lulusan SMAS Advent Nusra jurusan Ilmu Pengetahuan Sosial (IPS) yang tertarik bekerja di bidang administrasi. Terbiasa memakai Microsoft Office, Google Docs, dan Outlook. Disiplin dan mampu bekerja dengan baik dalam tim. Saat ini ingin mengembangkan kemampuan di bidang administrasi dan pengelolaan data, sambil bekerja sebagai staf layanan dan operasional OMI Market di Universitas Advent Indonesia.</p>
-        <p class="mt-6 font-bold">Yakobus Toda</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- SIAP MEMBANTU -->
-  <section class="bg-white text-black py-24">
-    <div class="wrap">
-      <h2 class="text-4xl md:text-5xl font-bold max-w-3xl mb-10">Siap membantu. Siap belajar.</h2>
-      <div class="border-b border-gray-300 mb-10"><div class="tab-list flex gap-8 overflow-x-auto no-scrollbar" data-group="help">
-  <button class="tab-line-dark active" data-tab="hp0">Administrasi</button>
-  <button class="tab-line-dark" data-tab="hp1">Layanan Pelanggan</button>
-  <button class="tab-line-dark" data-tab="hp2">Operasional</button>
-  <button class="tab-line-dark" data-tab="hp3">Pengelolaan Data</button>
-</div>
-</div>
-      <div class="tab-panel" id="hp0" data-group="help">
-<div class="grid md:grid-cols-3 gap-6"><article class="info-card"><div class="card-img"></div><h3>Dokumentasi dan pengarsipan</h3><p>Mengelola dokumen dan sistem pengarsipan untuk departemen.</p><a href="#kontak">Hubungi saya &rarr;</a></article><article class="info-card"><div class="card-img"></div><h3>Penjadwalan</h3><p>Mengkoordinasikan jadwal departemen, perawatan, dan pengambilan dokumen.</p><a href="#kontak">Hubungi saya &rarr;</a></article><article class="info-card"><div class="card-img"></div><h3>Laporan dan notulensi</h3><p>Menyusun laporan bulanan dan semester serta mencatat notulensi pertemuan.</p><a href="#kontak">Hubungi saya &rarr;</a></article></div>
-</div>
-<div class="tab-panel hidden" id="hp1" data-group="help">
-<div class="grid md:grid-cols-3 gap-6"><article class="info-card"><div class="card-img"></div><h3>Pelanggan fotokopi</h3><p>Melayani 30+ pelanggan setiap hari dengan ramah.</p><a href="#kontak">Hubungi saya &rarr;</a></article><article class="info-card"><div class="card-img"></div><h3>Pelanggan toko</h3><p>Menangani pertanyaan dan keluhan pelanggan OMI Market.</p><a href="#kontak">Hubungi saya &rarr;</a></article><article class="info-card"><div class="card-img"></div><h3>Komunikasi</h3><p>Menghubungkan fakultas, staf, dan mahasiswa.</p><a href="#kontak">Hubungi saya &rarr;</a></article></div>
-</div>
-<div class="tab-panel hidden" id="hp2" data-group="help">
-<div class="grid md:grid-cols-3 gap-6"><article class="info-card"><div class="card-img"></div><h3>Mesin kantor</h3><p>Mengoperasikan dan memelihara 5 jenis mesin kantor.</p><a href="#kontak">Hubungi saya &rarr;</a></article><article class="info-card"><div class="card-img"></div><h3>Display dan stok</h3><p>Menata produk dan memeriksa stok secara rutin.</p><a href="#kontak">Hubungi saya &rarr;</a></article><article class="info-card"><div class="card-img"></div><h3>Penerimaan barang</h3><p>Membantu penerimaan barang dari pemasok.</p><a href="#kontak">Hubungi saya &rarr;</a></article></div>
-</div>
-<div class="tab-panel hidden" id="hp3" data-group="help">
-<div class="grid md:grid-cols-3 gap-6"><article class="info-card"><div class="card-img"></div><h3>Inventaris</h3><p>Sistem pencatatan inventaris dengan efisiensi pelacakan naik 30%.</p><a href="#kontak">Hubungi saya &rarr;</a></article><article class="info-card"><div class="card-img"></div><h3>Catatan pasien</h3><p>Mencatat perubahan kondisi pasien secara akurat.</p><a href="#kontak">Hubungi saya &rarr;</a></article><article class="info-card"><div class="card-img"></div><h3>Transaksi</h3><p>Memproses 100+ transaksi harian lewat sistem POS.</p><a href="#kontak">Hubungi saya &rarr;</a></article></div>
-</div>
-
-    </div>
-  </section>
-
-  <!-- NILAI -->
-  <section id="nilai" class="bg-mist text-black py-24">
-    <div class="wrap">
-      <div class="flex items-end justify-between mb-10">
-        <h2 class="text-4xl md:text-5xl font-bold max-w-3xl">Nilai yang saya bawa.</h2>
-        <div class="flex gap-3">
-          <button class="circle-btn circle-dark" data-art="-1" aria-label="Sebelumnya">&lsaquo;</button>
-          <button class="circle-btn circle-dark" data-art="1" aria-label="Berikutnya">&rsaquo;</button>
+        <div class="grid grid-cols-2 gap-10">
+          <div><p class="text-6xl font-extrabold">3</p><p class="mt-2 text-gray-200">tahun masa belajar</p></div>
+          <div><p class="text-6xl font-extrabold">3</p><p class="mt-2 text-gray-200">mata pelajaran relevan</p></div>
+          <div class="col-span-2"><h3 class="mb-3 text-[13px] font-bold tracking-[0.2em] text-gray-300">MATA PELAJARAN YANG RELEVAN</h3><p class="text-2xl font-semibold">Akuntansi, Ekonomi, Kewirausahaan</p></div>
         </div>
       </div>
-      <div id="artTrack" class="flex gap-6 overflow-x-auto no-scrollbar scroll-smooth"><a href="#kontak" class="article-card"><span>PROFIL</span><h3>Disiplin</h3><p>Terbiasa bekerja tepat waktu dan teratur.</p></a><a href="#kontak" class="article-card"><span>PROFIL</span><h3>Kerja tim</h3><p>Mampu bekerja dengan baik bersama tim.</p></a><a href="#kontak" class="article-card"><span>PROFIL</span><h3>Sekretaris kelas</h3><p>Pengalaman project sebagai sekretaris kelas.</p></a><a href="#kontak" class="article-card"><span>PROFIL</span><h3>Ekstrakurikuler</h3><p>Pernah aktif dalam kegiatan ekstrakurikuler.</p></a></div>
-    </div>
-  </section>
+    </section>
 
-  <!-- KONTAK -->
-  <section id="kontak" class="bg-night py-20">
-    <div class="wrap grid lg:grid-cols-2 gap-12 items-center">
-      <div>
-        <h2 class="text-3xl md:text-4xl font-bold mb-3">Mari berdiskusi tentang peluang kerja.</h2>
-        <p class="text-gray-300">Tulis email Anda, lalu pesan akan dikirim ke yakobustoda04@gmail.com.</p>
+    <!-- KETERAMPILAN -->
+    <section id="keterampilan" aria-labelledby="judul-keterampilan" class="bg-[linear-gradient(135deg,#1c0606,#000_65%)] py-24">
+      <div class="mx-auto w-full max-w-[1400px] px-6 md:px-12">
+        <h2 id="judul-keterampilan" class="mb-10 max-w-3xl text-4xl font-bold md:text-5xl">Keterampilan untuk pekerjaan sehari-hari.</h2>
+        <div role="tablist" data-group="skill" class="flex gap-8 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ">
+  <button type="button" role="tab" id="tab-sk0" aria-controls="sk0" data-tab="sk0" aria-selected="true" class="whitespace-nowrap rounded-full border border-white/40 px-5 py-2.5 font-semibold aria-selected:border-white aria-selected:bg-white aria-selected:text-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]">Aplikasi Kantor</button>
+  <button type="button" role="tab" id="tab-sk1" aria-controls="sk1" data-tab="sk1" aria-selected="false" class="whitespace-nowrap rounded-full border border-white/40 px-5 py-2.5 font-semibold aria-selected:border-white aria-selected:bg-white aria-selected:text-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]">Keuangan</button>
+  <button type="button" role="tab" id="tab-sk2" aria-controls="sk2" data-tab="sk2" aria-selected="false" class="whitespace-nowrap rounded-full border border-white/40 px-5 py-2.5 font-semibold aria-selected:border-white aria-selected:bg-white aria-selected:text-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]">Dokumen</button>
+  <button type="button" role="tab" id="tab-sk3" aria-controls="sk3" data-tab="sk3" aria-selected="false" class="whitespace-nowrap rounded-full border border-white/40 px-5 py-2.5 font-semibold aria-selected:border-white aria-selected:bg-white aria-selected:text-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]">Data</button>
+  <button type="button" role="tab" id="tab-sk4" aria-controls="sk4" data-tab="sk4" aria-selected="false" class="whitespace-nowrap rounded-full border border-white/40 px-5 py-2.5 font-semibold aria-selected:border-white aria-selected:bg-white aria-selected:text-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]">Pelanggan</button>
+  <button type="button" role="tab" id="tab-sk5" aria-controls="sk5" data-tab="sk5" aria-selected="false" class="whitespace-nowrap rounded-full border border-white/40 px-5 py-2.5 font-semibold aria-selected:border-white aria-selected:bg-white aria-selected:text-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]">Sikap Kerja</button>
+  <button type="button" role="tab" id="tab-sk6" aria-controls="sk6" data-tab="sk6" aria-selected="false" class="whitespace-nowrap rounded-full border border-white/40 px-5 py-2.5 font-semibold aria-selected:border-white aria-selected:bg-white aria-selected:text-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]">Bahasa</button>
+</div>
+
+        <div class="mt-10"><div role="tabpanel" id="sk0" aria-labelledby="tab-sk0" data-group="skill" class="">
+<ul><li><a href="#kontak" class="flex justify-between border-b border-white/20 py-6 text-[1.4rem] font-semibold transition-all hover:pl-3 hover:text-[#fa582d] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]">Microsoft Office<span aria-hidden="true">&rarr;</span></a></li><li><a href="#kontak" class="flex justify-between border-b border-white/20 py-6 text-[1.4rem] font-semibold transition-all hover:pl-3 hover:text-[#fa582d] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]">Google Docs<span aria-hidden="true">&rarr;</span></a></li><li><a href="#kontak" class="flex justify-between border-b border-white/20 py-6 text-[1.4rem] font-semibold transition-all hover:pl-3 hover:text-[#fa582d] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]">Outlook<span aria-hidden="true">&rarr;</span></a></li></ul>
+</div>
+<div role="tabpanel" id="sk1" aria-labelledby="tab-sk1" data-group="skill" class="hidden">
+<ul><li><a href="#kontak" class="flex justify-between border-b border-white/20 py-6 text-[1.4rem] font-semibold transition-all hover:pl-3 hover:text-[#fa582d] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]">Analisis laporan keuangan<span aria-hidden="true">&rarr;</span></a></li><li><a href="#kontak" class="flex justify-between border-b border-white/20 py-6 text-[1.4rem] font-semibold transition-all hover:pl-3 hover:text-[#fa582d] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]">Mata pelajaran Akuntansi dan Ekonomi<span aria-hidden="true">&rarr;</span></a></li><li><a href="#kontak" class="flex justify-between border-b border-white/20 py-6 text-[1.4rem] font-semibold transition-all hover:pl-3 hover:text-[#fa582d] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]">Perhitungan biaya pesanan<span aria-hidden="true">&rarr;</span></a></li></ul>
+</div>
+<div role="tabpanel" id="sk2" aria-labelledby="tab-sk2" data-group="skill" class="hidden">
+<ul><li><a href="#kontak" class="flex justify-between border-b border-white/20 py-6 text-[1.4rem] font-semibold transition-all hover:pl-3 hover:text-[#fa582d] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]">Manajemen dokumen<span aria-hidden="true">&rarr;</span></a></li><li><a href="#kontak" class="flex justify-between border-b border-white/20 py-6 text-[1.4rem] font-semibold transition-all hover:pl-3 hover:text-[#fa582d] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]">Sistem pengarsipan departemen<span aria-hidden="true">&rarr;</span></a></li><li><a href="#kontak" class="flex justify-between border-b border-white/20 py-6 text-[1.4rem] font-semibold transition-all hover:pl-3 hover:text-[#fa582d] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]">Penggandaan dan pengarsipan akurat<span aria-hidden="true">&rarr;</span></a></li></ul>
+</div>
+<div role="tabpanel" id="sk3" aria-labelledby="tab-sk3" data-group="skill" class="hidden">
+<ul><li><a href="#kontak" class="flex justify-between border-b border-white/20 py-6 text-[1.4rem] font-semibold transition-all hover:pl-3 hover:text-[#fa582d] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]">Administrasi data<span aria-hidden="true">&rarr;</span></a></li><li><a href="#kontak" class="flex justify-between border-b border-white/20 py-6 text-[1.4rem] font-semibold transition-all hover:pl-3 hover:text-[#fa582d] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]">Pencatatan inventaris<span aria-hidden="true">&rarr;</span></a></li><li><a href="#kontak" class="flex justify-between border-b border-white/20 py-6 text-[1.4rem] font-semibold transition-all hover:pl-3 hover:text-[#fa582d] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]">Laporan bulanan dan semester<span aria-hidden="true">&rarr;</span></a></li></ul>
+</div>
+<div role="tabpanel" id="sk4" aria-labelledby="tab-sk4" data-group="skill" class="hidden">
+<ul><li><a href="#kontak" class="flex justify-between border-b border-white/20 py-6 text-[1.4rem] font-semibold transition-all hover:pl-3 hover:text-[#fa582d] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]">Melayani 30+ pelanggan setiap hari<span aria-hidden="true">&rarr;</span></a></li><li><a href="#kontak" class="flex justify-between border-b border-white/20 py-6 text-[1.4rem] font-semibold transition-all hover:pl-3 hover:text-[#fa582d] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]">Menangani pertanyaan dan keluhan<span aria-hidden="true">&rarr;</span></a></li><li><a href="#kontak" class="flex justify-between border-b border-white/20 py-6 text-[1.4rem] font-semibold transition-all hover:pl-3 hover:text-[#fa582d] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]">Sistem POS dengan 100+ transaksi harian<span aria-hidden="true">&rarr;</span></a></li></ul>
+</div>
+<div role="tabpanel" id="sk5" aria-labelledby="tab-sk5" data-group="skill" class="hidden">
+<ul><li><a href="#kontak" class="flex justify-between border-b border-white/20 py-6 text-[1.4rem] font-semibold transition-all hover:pl-3 hover:text-[#fa582d] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]">Disiplin<span aria-hidden="true">&rarr;</span></a></li><li><a href="#kontak" class="flex justify-between border-b border-white/20 py-6 text-[1.4rem] font-semibold transition-all hover:pl-3 hover:text-[#fa582d] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]">Mampu bekerja dengan baik dalam tim<span aria-hidden="true">&rarr;</span></a></li><li><a href="#kontak" class="flex justify-between border-b border-white/20 py-6 text-[1.4rem] font-semibold transition-all hover:pl-3 hover:text-[#fa582d] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]">Pengalaman sebagai sekretaris kelas<span aria-hidden="true">&rarr;</span></a></li></ul>
+</div>
+<div role="tabpanel" id="sk6" aria-labelledby="tab-sk6" data-group="skill" class="hidden">
+<ul><li><a href="#kontak" class="flex justify-between border-b border-white/20 py-6 text-[1.4rem] font-semibold transition-all hover:pl-3 hover:text-[#fa582d] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]">Bahasa Indonesia<span aria-hidden="true">&rarr;</span></a></li></ul>
+</div>
+</div>
       </div>
-      <form id="contactForm" novalidate>
-        <div class="flex flex-col sm:flex-row gap-3">
-          <input id="emailInput" type="email" placeholder="Email Anda" class="flex-1 rounded-full px-6 py-3 text-black outline-none focus:ring-2 focus:ring-orange">
-          <button type="submit" class="pill-orange">Kirim</button>
+    </section>
+
+    <!-- PROFIL SINGKAT -->
+    <section aria-labelledby="judul-profil" class="bg-[#141414] py-28">
+      <div class="mx-auto w-full max-w-[1400px] px-6 md:px-12 grid items-center gap-14 lg:grid-cols-2">
+        <div>
+          <h2 id="judul-profil" class="text-4xl font-bold leading-tight md:text-5xl">Profil singkat saya.</h2>
+          <a href="#kontak" class="mt-8 inline-flex items-center gap-2.5 rounded-full border border-white px-6 py-[11px] font-semibold text-white transition-colors hover:bg-white hover:text-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]">Hubungi saya</a>
         </div>
-        <p id="formMsg" class="text-sm mt-3 min-h-[20px]"></p>
-      </form>
-    </div>
-  </section>
+        <div class="rounded-xl bg-[#262626] p-8 text-lg leading-relaxed md:p-10">
+          <p>Lulusan SMAS Advent Nusra jurusan Ilmu Pengetahuan Sosial (IPS) yang tertarik bekerja di bidang administrasi. Terbiasa memakai Microsoft Office, Google Docs, dan Outlook. Disiplin dan mampu bekerja dengan baik dalam tim. Saat ini ingin mengembangkan kemampuan di bidang administrasi dan pengelolaan data, sambil bekerja sebagai staf layanan dan operasional OMI Market di Universitas Advent Indonesia.</p>
+          <p class="mt-6 font-bold">Yakobus Toda</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SIAP MEMBANTU -->
+    <section aria-labelledby="judul-bantu" class="bg-white py-24 text-black">
+      <div class="mx-auto w-full max-w-[1400px] px-6 md:px-12">
+        <h2 id="judul-bantu" class="mb-10 max-w-3xl text-4xl font-bold md:text-5xl">Siap membantu. Siap belajar.</h2>
+        <div class="mb-10"><div role="tablist" data-group="help" class="flex gap-8 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ">
+  <button type="button" role="tab" id="tab-hp0" aria-controls="hp0" data-tab="hp0" aria-selected="true" class="whitespace-nowrap border-b-[3px] border-black/10 pb-4 text-[17px] font-semibold text-gray-500 aria-selected:border-[#fa582d] aria-selected:text-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]">Administrasi</button>
+  <button type="button" role="tab" id="tab-hp1" aria-controls="hp1" data-tab="hp1" aria-selected="false" class="whitespace-nowrap border-b-[3px] border-black/10 pb-4 text-[17px] font-semibold text-gray-500 aria-selected:border-[#fa582d] aria-selected:text-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]">Layanan Pelanggan</button>
+  <button type="button" role="tab" id="tab-hp2" aria-controls="hp2" data-tab="hp2" aria-selected="false" class="whitespace-nowrap border-b-[3px] border-black/10 pb-4 text-[17px] font-semibold text-gray-500 aria-selected:border-[#fa582d] aria-selected:text-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]">Operasional</button>
+  <button type="button" role="tab" id="tab-hp3" aria-controls="hp3" data-tab="hp3" aria-selected="false" class="whitespace-nowrap border-b-[3px] border-black/10 pb-4 text-[17px] font-semibold text-gray-500 aria-selected:border-[#fa582d] aria-selected:text-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]">Pengelolaan Data</button>
+</div>
+</div>
+        <div role="tabpanel" id="hp0" aria-labelledby="tab-hp0" data-group="help" class="">
+<div class="grid gap-6 md:grid-cols-3"><article class="overflow-hidden rounded-lg bg-[#f4f4f4] pb-6"><div class="mb-5 h-[170px] bg-gradient-to-br from-[#141414] via-[#3a1a10] to-[#fa582d]" role="presentation"></div><h3 class="mb-2 px-6 text-xl font-bold">Dokumentasi dan pengarsipan</h3><p class="mb-4 px-6 text-gray-700">Mengelola dokumen dan sistem pengarsipan untuk departemen.</p><a href="#kontak" class="px-6 font-semibold text-[#b93a14] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]">Hubungi saya &rarr;</a></article><article class="overflow-hidden rounded-lg bg-[#f4f4f4] pb-6"><div class="mb-5 h-[170px] bg-gradient-to-br from-[#141414] via-[#3a1a10] to-[#fa582d]" role="presentation"></div><h3 class="mb-2 px-6 text-xl font-bold">Penjadwalan</h3><p class="mb-4 px-6 text-gray-700">Mengkoordinasikan jadwal departemen, perawatan, dan pengambilan dokumen.</p><a href="#kontak" class="px-6 font-semibold text-[#b93a14] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]">Hubungi saya &rarr;</a></article><article class="overflow-hidden rounded-lg bg-[#f4f4f4] pb-6"><div class="mb-5 h-[170px] bg-gradient-to-br from-[#141414] via-[#3a1a10] to-[#fa582d]" role="presentation"></div><h3 class="mb-2 px-6 text-xl font-bold">Laporan dan notulensi</h3><p class="mb-4 px-6 text-gray-700">Menyusun laporan bulanan dan semester serta mencatat notulensi pertemuan.</p><a href="#kontak" class="px-6 font-semibold text-[#b93a14] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]">Hubungi saya &rarr;</a></article></div>
+</div>
+<div role="tabpanel" id="hp1" aria-labelledby="tab-hp1" data-group="help" class="hidden">
+<div class="grid gap-6 md:grid-cols-3"><article class="overflow-hidden rounded-lg bg-[#f4f4f4] pb-6"><div class="mb-5 h-[170px] bg-gradient-to-br from-[#141414] via-[#3a1a10] to-[#fa582d]" role="presentation"></div><h3 class="mb-2 px-6 text-xl font-bold">Pelanggan fotokopi</h3><p class="mb-4 px-6 text-gray-700">Melayani 30+ pelanggan setiap hari dengan ramah.</p><a href="#kontak" class="px-6 font-semibold text-[#b93a14] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]">Hubungi saya &rarr;</a></article><article class="overflow-hidden rounded-lg bg-[#f4f4f4] pb-6"><div class="mb-5 h-[170px] bg-gradient-to-br from-[#141414] via-[#3a1a10] to-[#fa582d]" role="presentation"></div><h3 class="mb-2 px-6 text-xl font-bold">Pelanggan toko</h3><p class="mb-4 px-6 text-gray-700">Menangani pertanyaan dan keluhan pelanggan OMI Market.</p><a href="#kontak" class="px-6 font-semibold text-[#b93a14] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]">Hubungi saya &rarr;</a></article><article class="overflow-hidden rounded-lg bg-[#f4f4f4] pb-6"><div class="mb-5 h-[170px] bg-gradient-to-br from-[#141414] via-[#3a1a10] to-[#fa582d]" role="presentation"></div><h3 class="mb-2 px-6 text-xl font-bold">Komunikasi</h3><p class="mb-4 px-6 text-gray-700">Menghubungkan fakultas, staf, dan mahasiswa.</p><a href="#kontak" class="px-6 font-semibold text-[#b93a14] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]">Hubungi saya &rarr;</a></article></div>
+</div>
+<div role="tabpanel" id="hp2" aria-labelledby="tab-hp2" data-group="help" class="hidden">
+<div class="grid gap-6 md:grid-cols-3"><article class="overflow-hidden rounded-lg bg-[#f4f4f4] pb-6"><div class="mb-5 h-[170px] bg-gradient-to-br from-[#141414] via-[#3a1a10] to-[#fa582d]" role="presentation"></div><h3 class="mb-2 px-6 text-xl font-bold">Mesin kantor</h3><p class="mb-4 px-6 text-gray-700">Mengoperasikan dan memelihara 5 jenis mesin kantor.</p><a href="#kontak" class="px-6 font-semibold text-[#b93a14] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]">Hubungi saya &rarr;</a></article><article class="overflow-hidden rounded-lg bg-[#f4f4f4] pb-6"><div class="mb-5 h-[170px] bg-gradient-to-br from-[#141414] via-[#3a1a10] to-[#fa582d]" role="presentation"></div><h3 class="mb-2 px-6 text-xl font-bold">Display dan stok</h3><p class="mb-4 px-6 text-gray-700">Menata produk dan memeriksa stok secara rutin.</p><a href="#kontak" class="px-6 font-semibold text-[#b93a14] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]">Hubungi saya &rarr;</a></article><article class="overflow-hidden rounded-lg bg-[#f4f4f4] pb-6"><div class="mb-5 h-[170px] bg-gradient-to-br from-[#141414] via-[#3a1a10] to-[#fa582d]" role="presentation"></div><h3 class="mb-2 px-6 text-xl font-bold">Penerimaan barang</h3><p class="mb-4 px-6 text-gray-700">Membantu penerimaan barang dari pemasok.</p><a href="#kontak" class="px-6 font-semibold text-[#b93a14] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]">Hubungi saya &rarr;</a></article></div>
+</div>
+<div role="tabpanel" id="hp3" aria-labelledby="tab-hp3" data-group="help" class="hidden">
+<div class="grid gap-6 md:grid-cols-3"><article class="overflow-hidden rounded-lg bg-[#f4f4f4] pb-6"><div class="mb-5 h-[170px] bg-gradient-to-br from-[#141414] via-[#3a1a10] to-[#fa582d]" role="presentation"></div><h3 class="mb-2 px-6 text-xl font-bold">Inventaris</h3><p class="mb-4 px-6 text-gray-700">Sistem pencatatan inventaris dengan efisiensi pelacakan naik 30%.</p><a href="#kontak" class="px-6 font-semibold text-[#b93a14] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]">Hubungi saya &rarr;</a></article><article class="overflow-hidden rounded-lg bg-[#f4f4f4] pb-6"><div class="mb-5 h-[170px] bg-gradient-to-br from-[#141414] via-[#3a1a10] to-[#fa582d]" role="presentation"></div><h3 class="mb-2 px-6 text-xl font-bold">Catatan pasien</h3><p class="mb-4 px-6 text-gray-700">Mencatat perubahan kondisi pasien secara akurat.</p><a href="#kontak" class="px-6 font-semibold text-[#b93a14] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]">Hubungi saya &rarr;</a></article><article class="overflow-hidden rounded-lg bg-[#f4f4f4] pb-6"><div class="mb-5 h-[170px] bg-gradient-to-br from-[#141414] via-[#3a1a10] to-[#fa582d]" role="presentation"></div><h3 class="mb-2 px-6 text-xl font-bold">Transaksi</h3><p class="mb-4 px-6 text-gray-700">Memproses 100+ transaksi harian lewat sistem POS.</p><a href="#kontak" class="px-6 font-semibold text-[#b93a14] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]">Hubungi saya &rarr;</a></article></div>
+</div>
+
+      </div>
+    </section>
+
+    <!-- NILAI -->
+    <section id="nilai" aria-labelledby="judul-nilai" class="bg-[#f4f4f4] py-24 text-black">
+      <div class="mx-auto w-full max-w-[1400px] px-6 md:px-12">
+        <div class="mb-10 flex items-end justify-between gap-6">
+          <h2 id="judul-nilai" class="max-w-3xl text-4xl font-bold md:text-5xl">Nilai yang saya bawa.</h2>
+          <div class="flex gap-3">
+            <button type="button" data-art="-1" aria-label="Nilai sebelumnya" class="grid h-10 w-10 place-items-center rounded-full border border-black text-2xl leading-none text-black hover:bg-black hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]">&lsaquo;</button>
+            <button type="button" data-art="1" aria-label="Nilai berikutnya" class="grid h-10 w-10 place-items-center rounded-full border border-black text-2xl leading-none text-black hover:bg-black hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]">&rsaquo;</button>
+          </div>
+        </div>
+        <div id="artTrack" class="flex gap-6 overflow-x-auto scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"><a href="#kontak" class="block basis-[300px] flex-none border-t-4 border-[#fa582d] bg-white p-7 shadow-sm transition-shadow hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]"><span class="mb-3 block text-xs font-bold tracking-[0.15em] text-[#b93a14]">PROFIL</span><h3 class="mb-2 text-xl font-bold">Disiplin</h3><p class="text-gray-700">Terbiasa bekerja tepat waktu dan teratur.</p></a><a href="#kontak" class="block basis-[300px] flex-none border-t-4 border-[#fa582d] bg-white p-7 shadow-sm transition-shadow hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]"><span class="mb-3 block text-xs font-bold tracking-[0.15em] text-[#b93a14]">PROFIL</span><h3 class="mb-2 text-xl font-bold">Kerja tim</h3><p class="text-gray-700">Mampu bekerja dengan baik bersama tim.</p></a><a href="#kontak" class="block basis-[300px] flex-none border-t-4 border-[#fa582d] bg-white p-7 shadow-sm transition-shadow hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]"><span class="mb-3 block text-xs font-bold tracking-[0.15em] text-[#b93a14]">PROFIL</span><h3 class="mb-2 text-xl font-bold">Sekretaris kelas</h3><p class="text-gray-700">Pengalaman project sebagai sekretaris kelas.</p></a><a href="#kontak" class="block basis-[300px] flex-none border-t-4 border-[#fa582d] bg-white p-7 shadow-sm transition-shadow hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]"><span class="mb-3 block text-xs font-bold tracking-[0.15em] text-[#b93a14]">PROFIL</span><h3 class="mb-2 text-xl font-bold">Ekstrakurikuler</h3><p class="text-gray-700">Pernah aktif dalam kegiatan ekstrakurikuler.</p></a></div>
+      </div>
+    </section>
+
+    <!-- KONTAK -->
+    <section id="kontak" aria-labelledby="judul-kontak" class="bg-[#141414] py-20">
+      <div class="mx-auto w-full max-w-[1400px] px-6 md:px-12 grid items-center gap-12 lg:grid-cols-2">
+        <div>
+          <h2 id="judul-kontak" class="mb-3 text-3xl font-bold md:text-4xl">Mari berdiskusi tentang peluang kerja.</h2>
+          <p class="text-gray-300">Tulis email Anda, lalu pesan akan dikirim ke yakobustoda04@gmail.com.</p>
+        </div>
+        <form id="contactForm" novalidate>
+          <div class="flex flex-col gap-3 sm:flex-row">
+            <label for="emailInput" class="sr-only">Email Anda</label>
+            <input id="emailInput" type="email" placeholder="Email Anda" class="flex-1 rounded-full px-6 py-3 text-black outline-none focus-visible:ring-2 focus-visible:ring-[#fa582d]">
+            <button type="submit" class="inline-flex items-center gap-2.5 rounded-full bg-[#fa582d] px-6 py-3 font-semibold text-white transition-colors hover:bg-[#d94a22] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]">Kirim</button>
+          </div>
+          <p id="formMsg" class="mt-3 min-h-5 text-sm" role="status"></p>
+        </form>
+      </div>
+    </section>
+
+  </main>
 
   <!-- FOOTER -->
-  <footer class="bg-black pt-16 pb-8 text-gray-300">
-    <div class="wrap">
-      <div class="footer-grid">
-        <div><h4>Profil</h4><ul><li><a href="#ringkasan">Ringkasan</a></li><li><a href="#pendidikan">Pendidikan</a></li><li><a href="#nilai">Nilai</a></li></ul></div><div><h4>Pengalaman</h4><ul><li><a href="#pengalaman">OMI Market</a></li><li><a href="#pengalaman">Dept. Industrial</a></li><li><a href="#pengalaman">Staf Fotokopi</a></li><li><a href="#pengalaman">Perawat Lansia</a></li></ul></div><div><h4>Keterampilan</h4><ul><li><a href="#keterampilan">Aplikasi Kantor</a></li><li><a href="#keterampilan">Keuangan</a></li><li><a href="#keterampilan">Dokumen</a></li><li><a href="#keterampilan">Data</a></li></ul></div>
-        <div><h4>Kontak</h4><ul>
-          <li><a href="mailto:yakobustoda04@gmail.com">yakobustoda04@gmail.com</a></li>
-          <li><a href="tel:+6285338153194">+62 853-3815-3194</a></li>
-          <li>Jl. Kolonel Masturi No. 288, Bandung Barat</li>
+  <footer class="bg-black pb-8 pt-16 text-gray-300">
+    <div class="mx-auto w-full max-w-[1400px] px-6 md:px-12">
+      <div class="grid grid-cols-2 gap-10 border-b border-white/15 pb-12 md:grid-cols-4">
+        <div><h2 class="mb-4 font-bold text-white">Profil</h2><ul><li class="mb-2.5 text-[15px]"><a href="#ringkasan" class="hover:text-[#fa582d] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]">Ringkasan</a></li><li class="mb-2.5 text-[15px]"><a href="#pendidikan" class="hover:text-[#fa582d] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]">Pendidikan</a></li><li class="mb-2.5 text-[15px]"><a href="#nilai" class="hover:text-[#fa582d] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]">Nilai</a></li></ul></div><div><h2 class="mb-4 font-bold text-white">Pengalaman</h2><ul><li class="mb-2.5 text-[15px]"><a href="#pengalaman" class="hover:text-[#fa582d] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]">OMI Market</a></li><li class="mb-2.5 text-[15px]"><a href="#pengalaman" class="hover:text-[#fa582d] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]">Dept. Industrial</a></li><li class="mb-2.5 text-[15px]"><a href="#pengalaman" class="hover:text-[#fa582d] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]">Staf Fotokopi</a></li><li class="mb-2.5 text-[15px]"><a href="#pengalaman" class="hover:text-[#fa582d] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]">Perawat Lansia</a></li></ul></div><div><h2 class="mb-4 font-bold text-white">Keterampilan</h2><ul><li class="mb-2.5 text-[15px]"><a href="#keterampilan" class="hover:text-[#fa582d] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]">Aplikasi Kantor</a></li><li class="mb-2.5 text-[15px]"><a href="#keterampilan" class="hover:text-[#fa582d] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]">Keuangan</a></li><li class="mb-2.5 text-[15px]"><a href="#keterampilan" class="hover:text-[#fa582d] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]">Dokumen</a></li><li class="mb-2.5 text-[15px]"><a href="#keterampilan" class="hover:text-[#fa582d] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]">Data</a></li></ul></div>
+        <div><h2 class="mb-4 font-bold text-white">Kontak</h2><ul>
+          <li class="mb-2.5 text-[15px]"><a href="mailto:yakobustoda04@gmail.com" class="hover:text-[#fa582d] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]">yakobustoda04@gmail.com</a></li>
+          <li class="mb-2.5 text-[15px]"><a href="tel:+6285338153194" class="hover:text-[#fa582d] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]">+62 853-3815-3194</a></li>
+          <li class="mb-2.5 text-[15px]">Jl. Kolonel Masturi No. 288, Bandung Barat</li>
         </ul></div>
       </div>
-      <div class="flex flex-col md:flex-row justify-between gap-4 pt-8 text-sm">
-        <a href="#profil" class="brand"><span class="brand-mark">YT</span>yakobus toda</a>
-        <span>&copy; 2026 Yakobus Toda. Semua hak dilindungi.</span>
+      <div class="flex flex-col justify-between gap-4 pt-8 text-sm md:flex-row">
+        <a href="#profil" class="flex items-center gap-2.5 whitespace-nowrap text-[26px] font-bold tracking-tight focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]"><span class="grid h-[34px] w-[34px] place-items-center rounded-md bg-[#fa582d] text-sm font-extrabold text-white">YT</span>yakobus toda</a>
+        <p>&copy; 2026 Yakobus Toda. Semua hak dilindungi.</p>
       </div>
     </div>
   </footer>
 
-  <button id="toTop" class="to-top hidden" aria-label="Kembali ke atas">&uarr;</button>
+  <button type="button" id="toTop" aria-label="Kembali ke atas" class="fixed bottom-6 right-6 z-[60] hidden h-12 w-12 rounded-full bg-[#fa582d] text-[22px] text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de]">&uarr;</button>
   <script src="script.js"></script>
 </body>
 
