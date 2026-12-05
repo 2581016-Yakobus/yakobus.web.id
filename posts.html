@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth scroll-pt-24">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Posts - Yakobus Toda</title>
+  <link rel="icon" type="image/png" href="ICON/favicon.png">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body class="flex min-h-screen flex-col bg-black font-[Figtree,'Helvetica_Neue',Arial,sans-serif] text-white antialiased">
+  <div id="site-header"></div>
+
+  <main id="konten" class="flex-1">
+    <section id="data" aria-labelledby="judul-posts" class="py-16 md:py-24">
+      <div class="mx-auto w-full max-w-[900px] px-6 md:px-12">
+        <p class="mb-4 text-[13px] font-semibold tracking-[0.2em]">FETCH API</p>
+        <h1 id="judul-posts" class="mb-3 text-4xl font-bold leading-tight md:text-5xl">Data dari JSONPlaceholder</h1>
+        <p class="mb-10 text-gray-300">Menampilkan <span id="postUrl" class="break-all font-mono text-sm text-[#8ad3de]"></span></p>
+
+        <div id="status" role="status" aria-live="polite"></div>
+        <div id="postContainer"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="layout.js"></script>
+  <script src="posts.js"></script>
+</body>
+
+</html>

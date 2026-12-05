@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth scroll-pt-24">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free Page - Yakobus Toda</title>
+  <link rel="icon" type="image/png" href="ICON/favicon.png">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body class="flex min-h-screen flex-col bg-black font-[Figtree,'Helvetica_Neue',Arial,sans-serif] text-white antialiased">
+  <div id="site-header"></div>
+
+  <main id="konten" class="flex-1">
+    <section id="proyek" aria-labelledby="judul-free" class="py-16 md:py-24">
+      <div class="mx-auto w-full max-w-[1400px] px-6 md:px-12">
+        <p class="mb-4 text-[13px] font-semibold tracking-[0.2em]">MINI PORTFOLIO</p>
+        <h1 id="judul-free" class="mb-4 max-w-3xl text-4xl font-bold leading-tight md:text-5xl">Proyek yang pernah saya kerjakan.</h1>
+        <p class="mb-10 max-w-2xl text-gray-300">Beberapa tugas dan proyek kuliah Teknik Informatika yang paling berkesan. Pilih kategori untuk menyaring.</p>
+
+        <div id="filters" class="mb-10 flex flex-wrap gap-3" role="group" aria-label="Filter kategori proyek">
+          <button type="button" data-filter="all" aria-pressed="true" class="min-h-11 rounded-full border border-white/40 px-5 font-semibold transition duration-200 hover:border-[#fa582d] aria-pressed:border-white aria-pressed:bg-white aria-pressed:text-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de] active:scale-95">Semua</button>
+          <button type="button" data-filter="web" aria-pressed="false" class="min-h-11 rounded-full border border-white/40 px-5 font-semibold transition duration-200 hover:border-[#fa582d] aria-pressed:border-white aria-pressed:bg-white aria-pressed:text-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de] active:scale-95">Web</button>
+          <button type="button" data-filter="iot" aria-pressed="false" class="min-h-11 rounded-full border border-white/40 px-5 font-semibold transition duration-200 hover:border-[#fa582d] aria-pressed:border-white aria-pressed:bg-white aria-pressed:text-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de] active:scale-95">IoT</button>
+          <button type="button" data-filter="database" aria-pressed="false" class="min-h-11 rounded-full border border-white/40 px-5 font-semibold transition duration-200 hover:border-[#fa582d] aria-pressed:border-white aria-pressed:bg-white aria-pressed:text-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de] active:scale-95">Database</button>
+          <button type="button" data-filter="java" aria-pressed="false" class="min-h-11 rounded-full border border-white/40 px-5 font-semibold transition duration-200 hover:border-[#fa582d] aria-pressed:border-white aria-pressed:bg-white aria-pressed:text-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ad3de] active:scale-95">Java</button>
+        </div>
+
+        <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <li data-category="web" class="project overflow-hidden rounded-xl border border-white/10 bg-[#141414] transition duration-300 hover:-translate-y-1 hover:border-[#fa582d] hover:shadow-xl hover:shadow-[#fa582d]/10">
+            <div class="grid h-40 place-items-center bg-gradient-to-br from-[#141414] via-[#3a1a10] to-[#fa582d] text-5xl font-extrabold" aria-hidden="true">&lt;/&gt;</div>
+            <div class="p-6"><span class="text-xs font-bold tracking-[0.15em] text-[#fa582d]">WEB</span>
+              <h2 class="mb-2 mt-2 text-xl font-bold">Website Portofolio dengan Tailwind</h2>
+              <p class="text-gray-300">Website lima halaman responsif yang meniru gaya website korporat, lengkap dengan form tervalidasi dan Fetch API.</p></div>
+          </li>
+          <li data-category="iot" class="project overflow-hidden rounded-xl border border-white/10 bg-[#141414] transition duration-300 hover:-translate-y-1 hover:border-[#fa582d] hover:shadow-xl hover:shadow-[#fa582d]/10">
+            <div class="grid h-40 place-items-center bg-gradient-to-br from-[#0d2a30] via-[#123c44] to-[#8ad3de] text-5xl font-extrabold" aria-hidden="true">IoT</div>
+            <div class="p-6"><span class="text-xs font-bold tracking-[0.15em] text-[#fa582d]">IOT</span>
+              <h2 class="mb-2 mt-2 text-xl font-bold">Monitoring Kualitas Air ESP32</h2>
+              <p class="text-gray-300">Sistem dengan sensor pH, TDS, suhu, dan kekeruhan yang menampilkan hasil ukur di layar OLED.</p></div>
+          </li>
+          <li data-category="database" class="project overflow-hidden rounded-xl border border-white/10 bg-[#141414] transition duration-300 hover:-translate-y-1 hover:border-[#fa582d] hover:shadow-xl hover:shadow-[#fa582d]/10">
+            <div class="grid h-40 place-items-center bg-gradient-to-br from-[#1c0606] via-[#3a1a10] to-[#b93a14] text-5xl font-extrabold" aria-hidden="true">SQL</div>
+            <div class="p-6"><span class="text-xs font-bold tracking-[0.15em] text-[#fa582d]">DATABASE</span>
+              <h2 class="mb-2 mt-2 text-xl font-bold">Sistem Penyewaan Film (Sakila)</h2>
+              <p class="text-gray-300">Perancangan dan implementasi basis data rental DVD berbasis database Sakila memakai MySQL Workbench.</p></div>
+          </li>
+          <li data-category="java" class="project overflow-hidden rounded-xl border border-white/10 bg-[#141414] transition duration-300 hover:-translate-y-1 hover:border-[#fa582d] hover:shadow-xl hover:shadow-[#fa582d]/10">
+            <div class="grid h-40 place-items-center bg-gradient-to-br from-[#141414] via-[#262626] to-[#7be6a8] text-5xl font-extrabold" aria-hidden="true">&#9749;</div>
+            <div class="p-6"><span class="text-xs font-bold tracking-[0.15em] text-[#fa582d]">JAVA</span>
+              <h2 class="mb-2 mt-2 text-xl font-bold">Rekening Bank dengan Prinsip SOLID</h2>
+              <p class="text-gray-300">Latihan PBO: inheritance, polimorfisme, interface, dan refactor sesuai prinsip SRP, OCP, dan LSP.</p></div>
+          </li>
+          <li data-category="iot" class="project overflow-hidden rounded-xl border border-white/10 bg-[#141414] transition duration-300 hover:-translate-y-1 hover:border-[#fa582d] hover:shadow-xl hover:shadow-[#fa582d]/10">
+            <div class="grid h-40 place-items-center bg-gradient-to-br from-[#0d2a30] via-[#1c0606] to-[#fa582d] text-5xl font-extrabold" aria-hidden="true">&#128161;</div>
+            <div class="p-6"><span class="text-xs font-bold tracking-[0.15em] text-[#fa582d]">IOT</span>
+              <h2 class="mb-2 mt-2 text-xl font-bold">Smart Neon Box</h2>
+              <p class="text-gray-300">Konsep neon box yang dikendalikan lewat ponsel menggunakan Blynk.</p></div>
+          </li>
+          <li data-category="database" class="project overflow-hidden rounded-xl border border-white/10 bg-[#141414] transition duration-300 hover:-translate-y-1 hover:border-[#fa582d] hover:shadow-xl hover:shadow-[#fa582d]/10">
+            <div class="grid h-40 place-items-center bg-gradient-to-br from-[#141414] via-[#1f1f1f] to-[#8ad3de] text-5xl font-extrabold" aria-hidden="true">ERD</div>
+            <div class="p-6"><span class="text-xs font-bold tracking-[0.15em] text-[#fa582d]">DATABASE</span>
+              <h2 class="mb-2 mt-2 text-xl font-bold">Perpustakaan Kampus (SQL DDL)</h2>
+              <p class="text-gray-300">Skenario peminjaman buku perpustakaan: pembuatan tabel, relasi, dan constraint di MySQL Workbench.</p></div>
+          </li>
+        </ul>
+        <p id="emptyMsg" class="mt-6 hidden text-gray-300">Belum ada proyek di kategori ini.</p>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="layout.js"></script>
+  <script src="free.js"></script>
+</body>
+
+</html>

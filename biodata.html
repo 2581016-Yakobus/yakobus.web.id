@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth scroll-pt-24">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Biodata - Yakobus Toda</title>
+  <link rel="icon" type="image/png" href="ICON/favicon.png">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body class="flex min-h-screen flex-col bg-black font-[Figtree,'Helvetica_Neue',Arial,sans-serif] text-white antialiased">
+  <div id="site-header"></div>
+
+  <main id="konten" class="flex-1">
+    <section id="info" aria-labelledby="judul-biodata" class="bg-[radial-gradient(circle_at_80%_20%,rgba(138,211,222,0.18),transparent_45%)] py-16 md:py-24">
+      <div class="mx-auto w-full max-w-[1400px] px-6 md:px-12">
+        <p class="mb-4 text-[13px] font-semibold tracking-[0.2em]">BIODATA</p>
+        <h1 id="judul-biodata" class="mb-12 text-4xl font-bold leading-tight md:text-5xl">Kenalan dengan Yakobus Toda.</h1>
+
+        <div class="grid items-start gap-10 lg:grid-cols-[360px_1fr]">
+          <figure class="mx-auto w-full max-w-sm overflow-hidden rounded-xl border border-white/10 bg-gradient-to-br from-[#1f1f1f] to-[#0a0a0a] lg:mx-0">
+            <img src="img/foto.png" alt="Foto Yakobus Toda mengenakan kemeja biru tua" class="mx-auto h-auto max-h-[460px] w-full object-contain">
+            <figcaption class="border-t border-white/10 p-4 text-center text-sm text-gray-300">Yakobus Toda, Teknik Informatika UNAI</figcaption>
+          </figure>
+
+          <div class="rounded-xl border border-white/10 bg-[#141414] p-6 md:p-10">
+            <h2 class="mb-6 text-sm font-bold tracking-[0.2em] text-gray-300">INFORMASI PRIBADI</h2>
+            <dl class="grid gap-6 sm:grid-cols-2">
+              <div><dt class="text-sm text-gray-400">Nama</dt><dd class="mt-1 text-xl font-semibold">Yakobus Toda</dd></div>
+              <div><dt class="text-sm text-gray-400">NIM</dt><dd class="mt-1 text-xl font-semibold">2581016</dd></div>
+              <div><dt class="text-sm text-gray-400">Fakultas</dt><dd class="mt-1 text-xl font-semibold">Fakultas Teknologi Informasi, Universitas Advent Indonesia</dd></div>
+              <div><dt class="text-sm text-gray-400">Program Studi</dt><dd class="mt-1 text-xl font-semibold">Teknik Informatika</dd></div>
+              <div class="sm:col-span-2">
+                <dt class="mb-3 text-sm text-gray-400">Hobi</dt>
+                <dd><ul class="flex flex-wrap gap-3">
+                  <li class="rounded-full border border-white/30 px-4 py-2 transition-colors duration-200 hover:border-[#fa582d] hover:text-[#fa582d]">Memasak</li>
+                  <li class="rounded-full border border-white/30 px-4 py-2 transition-colors duration-200 hover:border-[#fa582d] hover:text-[#fa582d]">Menggambar</li>
+                  <li class="rounded-full border border-white/30 px-4 py-2 transition-colors duration-200 hover:border-[#fa582d] hover:text-[#fa582d]">Membuat konten affiliate</li>
+                  <li class="rounded-full border border-white/30 px-4 py-2 transition-colors duration-200 hover:border-[#fa582d] hover:text-[#fa582d]">Broadcasting kampus</li>
+                </ul></dd>
+              </div>
+              <div class="sm:col-span-2">
+                <dt class="mb-3 text-sm text-gray-400">Skills</dt>
+                <dd><ul class="flex flex-wrap gap-3">
+                  <li class="rounded-full bg-[#fa582d] px-4 py-2 font-semibold">HTML</li>
+                  <li class="rounded-full bg-[#fa582d] px-4 py-2 font-semibold">CSS</li>
+                  <li class="rounded-full bg-[#fa582d] px-4 py-2 font-semibold">JavaScript</li>
+                  <li class="rounded-full bg-[#fa582d] px-4 py-2 font-semibold">Tailwind CSS</li>
+                  <li class="rounded-full bg-white/10 px-4 py-2 font-semibold">Microsoft Office</li>
+                  <li class="rounded-full bg-white/10 px-4 py-2 font-semibold">Google Docs</li>
+                  <li class="rounded-full bg-white/10 px-4 py-2 font-semibold">Administrasi data</li>
+                </ul></dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="testimoni" aria-labelledby="judul-testimoni" class="bg-[#141414] py-16 md:py-24">
+      <div class="mx-auto w-full max-w-[1000px] px-6 md:px-12">
+        <p class="mb-4 text-[13px] font-semibold tracking-[0.2em]">TESTIMONI</p>
+        <h2 id="judul-testimoni" class="mb-8 text-3xl font-bold md:text-4xl">Refleksi saya di kelas Pemrograman Web.</h2>
+        <blockquote class="space-y-5 border-l-4 border-[#fa582d] pl-5 text-lg leading-relaxed text-gray-200 md:pl-8">
+          <p>Di awal kelas, saya mengira membuat website hanya soal menata teks dan gambar. Ternyata ada banyak hal yang harus dipikirkan, mulai dari struktur HTML yang rapi, tampilan yang nyaman di layar ponsel, sampai JavaScript yang benar-benar berjalan tanpa error.</p>
+          <p>Bagian yang paling saya nikmati adalah Tailwind CSS. Setelah terbiasa dengan kelas seperti <code class="rounded bg-white/10 px-1.5">flex</code>, <code class="rounded bg-white/10 px-1.5">grid</code>, dan <code class="rounded bg-white/10 px-1.5">md:</code>, mengatur tata letak jadi jauh lebih cepat. Bagian yang paling menantang adalah menyalin desain website asli semirip mungkin, karena detail kecil seperti jarak dan warna ternyata sangat berpengaruh.</p>
+          <p>Yang berubah dalam cara pandang saya: web development bukan hanya membuat halaman yang tampil, tetapi membuat sesuatu yang dipakai orang sungguhan, terutama di ponsel. Sekarang saya selalu mengecek tampilan mobile lebih dulu sebelum layar besar.</p>
+        </blockquote>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="layout.js"></script>
+</body>
+
+</html>
