@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 
-<body class="flex min-h-screen flex-col bg-black font-[Figtree,'Helvetica_Neue',Arial,sans-serif] text-white antialiased">
+<body class="flex min-h-screen flex-col overflow-x-hidden bg-black font-[Figtree,'Helvetica_Neue',Arial,sans-serif] text-white antialiased">
   <div id="site-header"></div>
 
   <main id="konten" class="flex-1">
@@ -21,9 +21,9 @@
         <h1 id="judul-biodata" class="mb-12 text-4xl font-bold leading-tight md:text-5xl">Kenalan dengan Yakobus Toda.</h1>
 
         <div class="grid items-start gap-10 lg:grid-cols-[360px_1fr]">
-          <figure class="mx-auto w-full max-w-sm overflow-hidden rounded-xl border border-white/10 bg-gradient-to-br from-[#1f1f1f] to-[#0a0a0a] lg:mx-0">
-            <img src="img/foto.png" alt="Foto Yakobus Toda mengenakan kemeja biru tua" class="mx-auto h-auto max-h-[460px] w-full object-contain">
-            <figcaption class="border-t border-white/10 p-4 text-center text-sm text-gray-300">Yakobus Toda, Teknik Informatika UNAI</figcaption>
+          <figure data-wave-photo class="relative mx-auto w-full max-w-sm overflow-hidden rounded-xl border border-white/10 bg-gradient-to-br from-[#1f1f1f] to-[#0a0a0a] lg:mx-0">
+            <img src="img/foto.png" alt="Foto formal Yakobus Toda mengenakan jas" class="relative z-10 mx-auto h-auto max-h-[460px] w-full object-contain">
+            <figcaption class="relative z-10 border-t border-white/10 bg-black/60 p-4 text-center text-sm text-gray-300">Yakobus Toda, Teknik Informatika UNAI</figcaption>
           </figure>
 
           <div class="rounded-xl border border-white/10 bg-[#141414] p-6 md:p-10">
@@ -75,6 +75,7 @@
 
   <div id="site-footer"></div>
   <script src="layout.js"></script>
+  <script src="waves.js"></script>
 </body>
 
 </html>
