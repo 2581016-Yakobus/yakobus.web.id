@@ -1,0 +1,4 @@
+GitHub Repository : https://github.com/2581016-Yakobus/yakobus.web.id
+Live Vercel URL   : https://vercel.com/yakobus/yakobus.web.id/settings/domains
+Original Homepage : https://www.paloaltonetworks.com/
+Custom Domain     : https://www.yakobus.web.id/
